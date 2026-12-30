@@ -1,6 +1,6 @@
 {{- with site.Params.ga4 -}}
 <aside class="consent" aria-label="{{ i18n "consent_label" }}" data-consent data-ga4="{{ . }}" tabindex="-1" hidden>
-  <p>{{ i18n "consent_text" }}</p>
+  <p>{{ i18n "consent_text" }}{{ with site.GetPage "/privacy" }}{{ if .Content }} <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}</p>
   <div class="consent-actions">
     <button type="button" class="btn btn-quiet" data-consent-set="granted">{{ i18n "consent_accept" }}</button>
     <button type="button" class="btn btn-quiet" data-consent-set="denied">{{ i18n "consent_decline" }}</button>
