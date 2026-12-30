@@ -62,6 +62,26 @@
     else withdraw();
   });
 
+  // A choice made in another tab applies here too; withdrawal stops analytics and reloads.
+  function sync() {
+    var v = read();
+    if (v === 'granted') return hide();
+    if (v === null && !loaded) return;
+    if (v === 'denied') hide();
+    withdraw();
+    if (loaded) location.reload();
+  }
+  window.addEventListener('storage', function (e) { if (e.key === key || e.key === null) sync(); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted && read() !== null) sync(); });
+
+  // Escape closes the reopened panel and keeps the stored choice.
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || box.hidden || !box.opened || read() === null) return;
+    box.opened = false;
+    hide();
+    if (opener) opener.focus();
+  });
+
   document.addEventListener('DOMContentLoaded', function () {
     opener = document.querySelector('[data-consent-open]');
     if (!opener) return;
@@ -71,5 +91,11 @@
 
   var stored = read();
   if (stored === 'granted') load();
-  else if (stored !== 'denied') show();
+  else if (stored !== 'denied') {
+    // Wait for the fonts (3 s at most) so the notice does not re-wrap and jump after it appears.
+    var shown = false;
+    var first = function () { if (!shown && read() === null) show(); shown = true; };
+    if (document.fonts && document.body.offsetWidth) document.fonts.ready.then(first);
+    setTimeout(first, 3000);
+  }
 })();
