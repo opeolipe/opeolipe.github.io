@@ -1,0 +1,9 @@
+{{- $img := .img -}}
+{{- $max := math.Min $img.Width 1600 | int -}}
+{{- $set := slice -}}
+{{- range slice 480 800 1200 -}}
+  {{- if lt . $max }}{{ $r := $img.Resize (printf "%dx webp" .) }}{{ $set = $set | append (printf "%s %dw" $r.RelPermalink .) }}{{ end -}}
+{{- end -}}
+{{- $full := $img.Resize (printf "%dx webp" $max) -}}
+{{- $set = $set | append (printf "%s %dw" $full.RelPermalink $max) -}}
+<img class="shot" src="{{ $full.RelPermalink }}" srcset="{{ delimit $set ", " | safeHTMLAttr }}" sizes="(min-width: 60rem) 44rem, 100vw" width="{{ $full.Width }}" height="{{ $full.Height }}" alt="{{ i18n "screenshot_alt" .title }}" loading="lazy" decoding="async">

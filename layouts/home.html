@@ -63,14 +63,16 @@
       <ul class="projects">
         {{ range . }}
         <li class="project">
-          <h3>{{ if .RelPermalink }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ else }}{{ .Title }}{{ end }}</h3>
-          {{ with .Params.card | default .Params.intro | default .Description }}<p>{{ . | markdownify }}</p>{{ end }}
-          {{ with .Params.bullets }}<ul class="bullets">{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>{{ end }}
-          {{ with .Params.links }}<p class="ext">{{ range . }}<a href="{{ .url }}" rel="noopener">{{ .label }}</a> {{ end }}</p>{{ end }}
+          <h3>{{ .title }}</h3>
+          {{ if .summary }}<p>{{ .summary | markdownify }}</p>
+          {{ else }}{{ with .card }}<p>{{ . | markdownify }}</p>{{ end }}
+          {{ with .bullets }}<ul class="bullets">{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>{{ end }}{{ end }}
+          {{ with .tags }}<ul class="tags">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+          {{ if .shot }}{{ partial "screenshot.html" (dict "img" .shot "title" .title) }}{{ end }}
+          {{ $title := .title }}{{ with .repo }}<p class="ext"><a href="{{ . }}" rel="noopener">{{ i18n "view_github" }} <span aria-hidden="true">→</span><span class="vh">: {{ $title }}</span></a></p>{{ end }}
         </li>
         {{ end }}
       </ul>
-      {{ if where . "RelPermalink" "ne" "" }}<p class="more"><a href="{{ "projects/" | relLangURL }}">{{ i18n "all_projects" }}</a></p>{{ end }}
     </div>
   </div>
 </section>

@@ -5,7 +5,7 @@
 </div>
 {{ with .RegularPages }}
 <div class="wrap list-body">
-  {{ partial "entry-list.html" (dict "pages" . "level" 2 "cta" (i18n (cond (eq $.Section "research") "read_case" "read_project"))) }}
+  {{ partial "entry-list.html" (dict "pages" . "level" 2 "cta" (i18n "read_case")) }}
 </div>
 {{ end }}
 {{ end }}

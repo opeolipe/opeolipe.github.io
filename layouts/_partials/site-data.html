@@ -1,6 +1,6 @@
 {{ $lang := site.Language.Lang }}
 {{ $home := site.Home }}
-{{ $projects := where site.RegularPages "Section" "projects" }}
+{{ $projects := partial "projects.html" . }}
 {{ $research := where site.RegularPages "Section" "research" }}
 {{ $exp := index (hugo.Data.experience | default dict) $lang | default dict }}
 {{ $certs := slice }}{{ with index (hugo.Data.certifications | default dict) $lang }}{{ $certs = .items | default slice }}{{ end }}
