@@ -1,7 +1,7 @@
 [[navbar]]
   identifier = "posts"
   name = "Tulisan"
-  url = "/id/posts/"
+  url = "/id/"
   weight = 1
 
 
