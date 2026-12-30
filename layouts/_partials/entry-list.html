@@ -1,18 +1,21 @@
 <ul class="entries">
   {{ $level := .level }}{{ $cta := .cta }}
   {{ range .pages }}
-  <li>
+  <li{{ if not .RelPermalink }} class="unlinked"{{ end }}>
     <div>
-      {{ if eq $level 2 }}<h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>{{ else }}<h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>{{ end }}
-      {{ with .Params.intro | default .Description }}<p>{{ . | markdownify }}</p>{{ end }}
-      <p class="go" aria-hidden="true">{{ $cta }} →</p>
+      {{ if eq $level 2 }}<h2>{{ else }}<h3>{{ end }}{{ if .RelPermalink }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ else }}{{ .Title }}{{ end }}{{ if eq $level 2 }}</h2>{{ else }}</h3>{{ end }}
+      {{ with .Params.card | default .Params.intro | default .Description }}<p>{{ . | markdownify }}</p>{{ end }}
+      {{ if .RelPermalink }}<p class="go" aria-hidden="true">{{ .Params.cta | default $cta }} →</p>
+      {{ else }}{{ range .Params.links }}<p class="ext"><a href="{{ .url }}" rel="noopener">{{ .label }}</a></p>{{ end }}{{ end }}
     </div>
+    {{ if or .Params.role .Params.status .Params.tools (and (eq .Section "research") (not .Date.IsZero)) }}
     <dl class="facts">
       {{ with .Params.role }}<div><dt>{{ i18n "role" }}</dt><dd>{{ . }}</dd></div>{{ end }}
       {{ with .Params.status }}<div><dt>{{ i18n "status" }}</dt><dd>{{ . }}</dd></div>{{ end }}
       {{ with .Params.tools }}<div><dt>{{ i18n "tools" }}</dt><dd>{{ delimit . ", " }}</dd></div>{{ end }}
-      {{ if and (eq .Section "research") (not .Date.IsZero) }}<div><dt>{{ i18n "published" }}</dt><dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></dd></div>{{ end }}
+      {{ if and (eq .Section "research") (not .Date.IsZero) }}<div><dt>{{ i18n "published" }}</dt><dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2 January 2006" }}</time></dd></div>{{ end }}
     </dl>
+    {{ end }}
   </li>
   {{ end }}
 </ul>

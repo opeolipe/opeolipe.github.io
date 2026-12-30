@@ -6,7 +6,7 @@
     {{ if or $d.projects $d.experience $d.research $d.contact $d.cv }}
     <nav aria-label="{{ i18n "nav_label" }}">
       <ul class="nav">
-        {{ with $d.projects }}<li><a href="{{ "projects/" | relLangURL }}"{{ if eq $.Section "projects" }} aria-current="{{ if $.IsSection }}page{{ else }}true{{ end }}"{{ end }}>{{ i18n "projects" }}</a></li>{{ end }}
+        {{ with $d.projects }}<li><a href="{{ if where $d.projects "RelPermalink" "ne" "" }}{{ "projects/" | relLangURL }}{{ else }}{{ $home }}#projects{{ end }}"{{ if eq $.Section "projects" }} aria-current="{{ if $.IsSection }}page{{ else }}true{{ end }}"{{ end }}>{{ i18n "projects" }}</a></li>{{ end }}
         {{ if $d.experience }}<li><a href="{{ $home }}#experience">{{ i18n "experience" }}</a></li>{{ end }}
         {{ with $d.research }}<li><a href="{{ "research/" | relLangURL }}"{{ if eq $.Section "research" }} aria-current="{{ if $.IsSection }}page{{ else }}true{{ end }}"{{ end }}>{{ i18n "research" }}</a></li>{{ end }}
         {{ with $d.contact }}<li><a href="{{ $home }}#contact">{{ i18n "contact" }}</a></li>{{ end }}
