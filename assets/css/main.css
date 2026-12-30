@@ -305,5 +305,6 @@ ul.bullets { list-style: disc; padding-left: 1.15rem; margin-top: .35rem; }
   .reach li { display: block; }
   .certs a::after { content: " (" attr(href) ")"; font-size: 7pt; overflow-wrap: anywhere; }
   .certs a { display: inline; }
+  .bullets a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 7pt; overflow-wrap: anywhere; }
   .role-block { break-inside: avoid; }
 }
