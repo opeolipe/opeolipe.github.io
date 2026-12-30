@@ -17,8 +17,9 @@
      "dates": "Sep 2021 - Jan 2024",
      "points": [
       "Led delivery with a team of 10 engineers, 3 QA and 2 designers.",
-      "Built the Talenta Insights analytics dashboard. Adoption (users who opened it and made at least 3 clicks) grew by more than 50%.",
-      "Led the launch of Airene, an AI-powered HR analytics tool, gaining four enterprise customers."
+      "Built the [Talenta Insights](https://www.talenta.co/en/features/hr-analytics/) analytics dashboard. Adoption (users who opened it and made at least 3 clicks) grew by more than 50%.",
+      "Built [Insights+](https://www.talenta.co/en/features/insights/), a paid add-on for custom reports, based on user requests.",
+      "Set the plan and strategy for [Airene](https://www.talenta.co/en/features/airene/), an early AI feature in Talenta, and led the team that integrated it into Talenta's HR analytics."
      ]
     }
    ],
@@ -61,7 +62,7 @@
      ]
     }
    ],
-   "location": "Remote"
+   "location": "Freelance, remote"
   },
   {
    "org": "Conversionlabs.id",
