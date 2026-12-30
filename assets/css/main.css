@@ -240,3 +240,22 @@ h3.sub { font-size: 1.35rem; font-style: italic; color: var(--forest); margin: 0
 .education { list-style: none; padding: 0; border-top: 1px solid var(--ink); }
 .education li { padding-block: .9rem; border-bottom: 1px solid var(--rule); }
 .contact-list a:only-child { grid-column: 1 / -1; justify-self: start; }
+
+.sources h2 + p { margin-top: .6rem; }
+.nums th:first-child { width: 55%; }
+.toc-small summary { min-height: 44px; display: list-item; padding-block: .6rem; border-bottom: 1px solid var(--rule); font: italic 400 1.1rem/1.4 var(--serif); color: var(--olive); cursor: pointer; }
+@media (min-width: 60rem) { .toc-small { display: none; } }
+@media (max-width: 59.99rem) { nav.toc { display: none; } }
+
+/* write-ups */
+.cite { padding-inline: .15em; font-size: .8em; line-height: 1; vertical-align: .25em; font-variant-numeric: tabular-nums; }
+.toc ol.own-numbers a::before { content: none; }
+.note > p.note-label { margin: 0; }
+.box { border: 1px solid var(--edge); padding: 1.25rem; }
+.box > * + * { margin-top: .8em; }
+.box-title { font: 400 1.4rem/1.25 var(--serif); }
+@media (max-width: 30rem) { th, td { min-width: 5.25rem; padding-right: .6rem; font-size: .9rem; } }
+.sources ol { padding-left: 1.6rem; }
+.sources li { overflow-wrap: anywhere; scroll-margin-top: 1rem; }
+.sources li:target { background: var(--ivory-2); }
+.sources li a { word-break: break-word; }

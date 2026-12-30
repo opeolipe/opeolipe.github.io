@@ -3,7 +3,7 @@
   <header class="wrap page-head">
     <p class="crumb"><a href="{{ .CurrentSection.RelPermalink }}">← {{ i18n "back_research" }}</a></p>
     <h1>{{ .Title }}</h1>
-    {{ with .Params.intro | default .Description }}<p class="standfirst">{{ . | markdownify }}</p>{{ end }}
+    {{ with .Params.intro }}<p class="standfirst">{{ . | markdownify }}</p>{{ end }}
     {{ if not .Date.IsZero }}
     <p class="meta">{{ i18n "published" }} <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>{{ if ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }} · {{ i18n "updated" }} <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod | time.Format ":date_long" }}</time>{{ end }}</p>
     {{ end }}
@@ -12,12 +12,15 @@
   <div class="wrap article-grid">
     {{ partial "toc.html" . }}
     <div class="article-body prose">
-      {{ .Content }}
+      {{ $body := .Content }}
+      {{ if .Params.sources }}{{ $body = replaceRE ` (\[\d{1,2}\])` " $1" $body }}{{ $body = replaceRE `\[(\d{1,2})\]` `<a class="cite" href="#src-$1">[$1]</a>` $body | safeHTML }}{{ end }}
+      {{ $body }}
       {{ with .Params.sources }}
       <section class="sources" aria-labelledby="h-sources">
         <h2 id="h-sources">{{ i18n "sources" }}</h2>
+        {{ with $.Params.sources_note }}<p>{{ . }}</p>{{ end }}
         <ol>
-          {{ range . }}<li>{{ if .url }}<a href="{{ .url }}" rel="noopener">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}{{ with .publisher }}. {{ . }}{{ end }}{{ with .date }}, {{ . }}{{ end }}{{ with .accessed }} ({{ i18n "accessed" }} {{ . }}){{ end }}.{{ with .note }} {{ . | markdownify }}{{ end }}</li>{{ end }}
+          {{ range $i, $s := . }}<li id="src-{{ add $i 1 }}" tabindex="-1">{{ if .text }}{{ .text }}{{ with .url }} <a href="{{ . }}" rel="noopener">{{ . }}</a>{{ end }}{{ else }}{{ if .url }}<a href="{{ .url }}" rel="noopener">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}{{ with .publisher }}. {{ . }}{{ end }}{{ with .date }}, {{ . }}{{ end }}{{ with .accessed }} ({{ i18n "accessed" }} {{ . }}){{ end }}.{{ with .note }} {{ . | markdownify }}{{ end }}{{ end }}</li>{{ end }}
         </ol>
       </section>
       {{ end }}

@@ -1,0 +1,4 @@
+<div class="box">
+<p class="box-title">{{ .Get "title" }}</p>
+{{ .Inner | .Page.RenderString (dict "display" "block") }}
+</div>

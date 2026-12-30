@@ -3,7 +3,7 @@
   <header class="wrap page-head">
     <p class="crumb"><a href="{{ .CurrentSection.RelPermalink }}">← {{ i18n "back_projects" }}</a></p>
     <h1>{{ .Title }}</h1>
-    {{ with .Params.intro | default .Description }}<p class="standfirst">{{ . | markdownify }}</p>{{ end }}
+    {{ with .Params.intro }}<p class="standfirst">{{ . | markdownify }}</p>{{ end }}
     {{ if or .Params.role .Params.status .Params.period .Params.tools .Params.links }}
     <dl class="factbar">
       {{ with .Params.role }}<div><dt>{{ i18n "role" }}</dt><dd>{{ . }}</dd></div>{{ end }}

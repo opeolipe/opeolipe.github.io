@@ -2,6 +2,7 @@
 {{ if gt (len $h2) 2 }}
 <nav class="toc" aria-labelledby="h-toc">
   <p id="h-toc">{{ i18n "on_this_page" }}</p>
-  <ol>{{ range $h2 }}<li><a href="#{{ .ID }}">{{ .Title | safeHTML }}</a></li>{{ end }}</ol>
+  <ol{{ if findRE `^\d` (index $h2 0).Title }} class="own-numbers"{{ end }}>{{ range $h2 }}<li><a href="#{{ .ID }}">{{ .Title | safeHTML }}</a></li>{{ end }}{{ if $.Params.sources }}<li><a href="#h-sources">{{ i18n "sources" }}</a></li>{{ end }}</ol>
 </nav>
+<details class="toc toc-small"><summary>{{ i18n "on_this_page" }}</summary><ol{{ if findRE `^\d` (index $h2 0).Title }} class="own-numbers"{{ end }}>{{ range $h2 }}<li><a href="#{{ .ID }}">{{ .Title | safeHTML }}</a></li>{{ end }}{{ if $.Params.sources }}<li><a href="#h-sources">{{ i18n "sources" }}</a></li>{{ end }}</ol></details>
 {{ end }}{{ end }}

@@ -2,7 +2,8 @@
 {{- $title := .Title -}}
 {{- if eq .Kind "404" }}{{ $title = i18n "nf_title" }}{{ end -}}
 {{- $full := $name -}}
-{{- if .IsHome }}{{ with .Params.seo_title }}{{ $full = . }}{{ end }}{{ else }}{{ $full = printf "%s · %s" $title $name }}{{ end -}}
+{{- if not .IsHome }}{{ $full = printf "%s · %s" $title $name }}{{ end -}}
+{{- with .Params.seo_title }}{{ $full = . }}{{ end -}}
 {{- $desc := .Description | default .Params.intro | default site.Home.Description -}}
 <title>{{ $full }}</title>
 {{ with $desc }}<meta name="description" content="{{ . }}">{{ end }}
