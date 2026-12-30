@@ -1,0 +1,33 @@
+baseURL = "https://carolineratuolivia.com/"
+title = "Caroline Ratuolivia"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+disableKinds = ["taxonomy", "term", "RSS"]
+enableRobotsTXT = true
+
+[params]
+  name = "Caroline Ratuolivia"
+  # Google Analytics 4 measurement ID ("G-..."). Empty = no analytics code, no consent notice.
+  ga4 = ""
+
+[languages.en]
+  label = "English"
+  locale = "en"
+  contentDir = "content/en"
+  weight = 1
+
+[languages.id]
+  label = "Bahasa Indonesia"
+  locale = "id"
+  contentDir = "content/id"
+  weight = 2
+
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
+
+[markup.highlight]
+  codeFences = true
+  noClasses = false
+
+[imaging.webp]
+  quality = 82
