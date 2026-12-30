@@ -1,0 +1,6 @@
+<div class="role-row">
+  <p class="role">{{ .title }}</p>
+  {{ with .dates }}<p class="dates">{{ . }}</p>{{ end }}
+</div>
+{{ with .summary }}{{ . | markdownify }}{{ end }}
+{{ with .points }}<ul class="bullets">{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>{{ end }}

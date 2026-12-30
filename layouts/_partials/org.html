@@ -1,0 +1,7 @@
+<li class="job">
+  {{ $level := .level }}
+  {{ with .job }}
+  {{ if eq $level 4 }}<h4>{{ .org }}{{ with .location }} <span class="place">· {{ . }}</span>{{ end }}</h4>{{ else }}<h3>{{ .org }}{{ with .location }} <span class="place">· {{ . }}</span>{{ end }}</h3>{{ end }}
+  {{ range .roles }}{{ partial "role.html" . }}{{ end }}
+  {{ end }}
+</li>

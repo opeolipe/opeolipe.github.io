@@ -1,0 +1,1 @@
+{{- range . }}<li>{{ with .label }}<span class="k">{{ . }} </span>{{ end }}<a href="{{ .url }}" rel="noopener">{{ .text | default .url }}</a></li>{{ end -}}
