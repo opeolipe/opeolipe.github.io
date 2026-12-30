@@ -1,0 +1,7 @@
+{{ with .Fragments }}{{ $h2 := slice }}{{ range .Headings }}{{ if eq .Level 2 }}{{ $h2 = $h2 | append . }}{{ else }}{{ range .Headings }}{{ if eq .Level 2 }}{{ $h2 = $h2 | append . }}{{ end }}{{ end }}{{ end }}{{ end }}
+{{ if gt (len $h2) 2 }}
+<nav class="toc" aria-labelledby="h-toc">
+  <p id="h-toc">{{ i18n "on_this_page" }}</p>
+  <ol>{{ range $h2 }}<li><a href="#{{ .ID }}">{{ .Title | safeHTML }}</a></li>{{ end }}</ol>
+</nav>
+{{ end }}{{ end }}

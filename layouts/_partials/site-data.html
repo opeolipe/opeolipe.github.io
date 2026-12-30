@@ -1,0 +1,12 @@
+{{ $lang := site.Language.Lang }}
+{{ $home := site.Home }}
+{{ $projects := where site.RegularPages "Section" "projects" }}
+{{ $research := where site.RegularPages "Section" "research" }}
+{{ $experience := slice }}{{ with index (hugo.Data.experience | default dict) $lang }}{{ $experience = .items | default slice }}{{ end }}
+{{ $certs := slice }}{{ with index (hugo.Data.certifications | default dict) $lang }}{{ $certs = .items | default slice }}{{ end }}
+{{ $skills := slice }}{{ with index (hugo.Data.skills | default dict) $lang }}{{ $skills = .groups | default slice }}{{ end }}
+{{ $about := site.GetPage "/home/about" }}
+{{ $contact := site.GetPage "/home/contact" }}
+{{ $cv := "" }}
+{{ with $home.Params.cv }}{{ if fileExists (printf "static/%s" (strings.TrimPrefix "/" .)) }}{{ $cv = relURL (strings.TrimPrefix "/" .) }}{{ else }}{{ warnf "cv file not found under static/: %s" . }}{{ end }}{{ end }}
+{{ return dict "projects" $projects "research" $research "experience" $experience "certs" $certs "skills" $skills "about" $about "contact" $contact "cv" $cv }}

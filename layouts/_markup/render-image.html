@@ -1,0 +1,20 @@
+{{- $src := .Destination -}}{{- $w := 0 -}}{{- $h := 0 -}}{{- $set := slice -}}
+{{- with .Page.Resources.GetMatch .Destination -}}
+  {{- $img := . -}}
+  {{- $src = .RelPermalink -}}
+  {{- if ne .MediaType.SubType "svg" -}}
+    {{- $w = .Width -}}{{- $h = .Height -}}
+    {{- range slice 480 800 1200 -}}
+      {{- if lt . $img.Width }}{{ $r := $img.Resize (printf "%dx webp" .) }}{{ $set = $set | append (printf "%s %dw" $r.RelPermalink .) }}{{ end -}}
+    {{- end -}}
+    {{- $full := $img.Resize (printf "%dx webp" $img.Width) -}}
+    {{- $set = $set | append (printf "%s %dw" $full.RelPermalink $img.Width) -}}
+    {{- $src = $full.RelPermalink -}}
+  {{- end -}}
+{{- else -}}
+  {{- if not (strings.HasPrefix .Destination "/") }}{{ warnf "image not found: %s on %s" .Destination .Page.Path }}{{ end -}}
+{{- end -}}
+<figure>
+  <img src="{{ $src | safeURL }}" alt="{{ .PlainText }}"{{ if $w }} width="{{ $w }}" height="{{ $h }}"{{ end }}{{ with $set }} srcset="{{ delimit . ", " | safeHTMLAttr }}" sizes="(min-width: 60rem) 44rem, 100vw"{{ end }} loading="lazy" decoding="async">
+  {{ with .Title }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

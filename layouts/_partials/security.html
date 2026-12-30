@@ -1,0 +1,9 @@
+{{- $script := "'self'" -}}{{- $connect := "'self'" -}}{{- $img := "'self' data:" -}}
+{{- if site.Params.ga4 -}}
+  {{- $script = "'self' https://www.googletagmanager.com" -}}
+  {{- $connect = "'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com" -}}
+  {{- $img = "'self' data: https://www.googletagmanager.com https://*.google-analytics.com" -}}
+{{- end -}}
+{{- $csp := printf "default-src 'self'; script-src %s; style-src 'self'; img-src %s; font-src 'self'; connect-src %s; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" $script $img $connect -}}
+{{ printf `<meta http-equiv="Content-Security-Policy" content="%s">` $csp | safeHTML }}
+<meta name="referrer" content="strict-origin-when-cross-origin">

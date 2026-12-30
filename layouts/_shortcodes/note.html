@@ -1,0 +1,6 @@
+{{- $type := .Get "type" | default (.Get 0) -}}
+{{- if not (in (slice "fact" "analysis") $type) }}{{ errorf "note shortcode: type must be fact or analysis (%s)" .Position }}{{ end -}}
+<div class="note note-{{ $type }}">
+<p class="note-label">{{ i18n (printf "note_%s" $type) }}</p>
+{{ .Inner | .Page.RenderString (dict "display" "block") }}
+</div>

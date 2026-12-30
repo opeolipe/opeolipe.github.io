@@ -1,0 +1,18 @@
+<ul class="entries">
+  {{ $level := .level }}{{ $cta := .cta }}
+  {{ range .pages }}
+  <li>
+    <div>
+      {{ if eq $level 2 }}<h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>{{ else }}<h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>{{ end }}
+      {{ with .Params.intro | default .Description }}<p>{{ . | markdownify }}</p>{{ end }}
+      <p class="go" aria-hidden="true">{{ $cta }} →</p>
+    </div>
+    <dl class="facts">
+      {{ with .Params.role }}<div><dt>{{ i18n "role" }}</dt><dd>{{ . }}</dd></div>{{ end }}
+      {{ with .Params.status }}<div><dt>{{ i18n "status" }}</dt><dd>{{ . }}</dd></div>{{ end }}
+      {{ with .Params.tools }}<div><dt>{{ i18n "tools" }}</dt><dd>{{ delimit . ", " }}</dd></div>{{ end }}
+      {{ if and (eq .Section "research") (not .Date.IsZero) }}<div><dt>{{ i18n "published" }}</dt><dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></dd></div>{{ end }}
+    </dl>
+  </li>
+  {{ end }}
+</ul>

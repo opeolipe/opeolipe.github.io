@@ -1,0 +1,132 @@
+{{ define "main" }}
+{{ $d := partialCached "site-data.html" . }}
+{{ $hero := .Params.hero | default dict }}
+<section class="hero" aria-labelledby="name">
+  <div class="wrap hero-grid">
+    <div class="hero-main">
+      <h1 id="name">{{ $first := index (split site.Params.name " ") 0 }}<span>{{ $first }}</span> <span>{{ strings.TrimPrefix (printf "%s " $first) site.Params.name }}</span></h1>
+      {{ with $hero.headline }}<p class="headline">{{ . }}</p>{{ end }}
+      {{ with $hero.supporting }}<p class="supporting">{{ . | markdownify }}</p>{{ end }}
+      {{ if or $d.projects $d.cv }}
+      <p class="actions">
+        {{ if $d.projects }}<a class="btn" href="#projects">{{ i18n "view_projects" }}</a>{{ end }}
+        {{ with $d.cv }}<a class="btn btn-quiet" href="{{ . }}" download>{{ i18n "download_cv" }}</a>{{ end }}
+      </p>
+      {{ end }}
+    </div>
+    {{ if or $hero.location $d.certs }}
+    <dl class="ledger">
+      {{ with $hero.location }}<div><dt>{{ i18n "location" }}</dt><dd>{{ . }}</dd></div>{{ end }}
+      {{ with $d.certs }}<div><dt>{{ i18n "certifications" }}</dt>{{ range . }}<dd>{{ if .url }}<a href="{{ .url }}" rel="noopener">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</dd>{{ end }}</div>{{ end }}
+    </dl>
+    {{ end }}
+  </div>
+</section>
+
+{{ $n := newScratch }}{{ $n.Set "n" 0 }}
+
+{{ with $d.about }}{{ if .Content }}
+{{ $n.Add "n" 1 }}
+<section id="about" class="section" aria-labelledby="h-about">
+  <div class="wrap section-grid">
+    {{ partial "section-head.html" (dict "n" ($n.Get "n") "id" "h-about" "title" (.Params.heading | default (i18n "about"))) }}
+    <div class="section-body prose lead">{{ .Content }}</div>
+  </div>
+</section>
+{{ end }}{{ end }}
+
+{{ with $d.projects }}
+{{ $n.Add "n" 1 }}
+<section id="projects" class="section" aria-labelledby="h-projects">
+  <div class="wrap section-grid">
+    {{ partial "section-head.html" (dict "n" ($n.Get "n") "id" "h-projects" "title" (i18n "selected_projects")) }}
+    <div class="section-body">
+      {{ partial "entry-list.html" (dict "pages" . "level" 3 "cta" (i18n "read_project")) }}
+      <p class="more"><a href="{{ "projects/" | relLangURL }}">{{ i18n "all_projects" }}</a></p>
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ with $d.experience }}
+{{ $n.Add "n" 1 }}
+<section id="experience" class="section" aria-labelledby="h-experience">
+  <div class="wrap section-grid">
+    {{ partial "section-head.html" (dict "n" ($n.Get "n") "id" "h-experience" "title" (i18n "experience")) }}
+    <div class="section-body">
+      <ol class="timeline">
+        {{ range . }}
+        <li>
+          <div class="when">{{ with .dates }}<p>{{ . }}</p>{{ end }}{{ with .location }}<p>{{ . }}</p>{{ end }}</div>
+          <div class="what">
+            <h3>{{ .org }}</h3>
+            {{ with .role }}<p class="role">{{ . }}</p>{{ end }}
+            {{ with .summary }}<p>{{ . | markdownify }}</p>{{ end }}
+            {{ with .points }}<ul>{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>{{ end }}
+          </div>
+        </li>
+        {{ end }}
+      </ol>
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ if or $d.certs $d.skills }}
+{{ $n.Add "n" 1 }}
+<section id="skills" class="section" aria-labelledby="h-skills">
+  <div class="wrap section-grid">
+    {{ partial "section-head.html" (dict "n" ($n.Get "n") "id" "h-skills" "title" (i18n "skills")) }}
+    <div class="section-body">
+      {{ with $d.certs }}
+      <ul class="certs">
+        {{ range . }}{{ $cert := .name }}
+        <li>
+          <h3>{{ .name }}</h3>
+          {{ if or .issuer .year }}<p class="meta">{{ with .issuer }}{{ . }}{{ end }}{{ if and .issuer .year }} · {{ end }}{{ with .year }}{{ . }}{{ end }}</p>{{ end }}
+          {{ with .url }}<p><a href="{{ . }}" rel="noopener">{{ i18n "verify" }}<span class="vh">: {{ $cert }}</span></a></p>{{ end }}
+        </li>
+        {{ end }}
+      </ul>
+      {{ end }}
+      {{ with $d.skills }}
+      <dl class="skills">
+        {{ range . }}<div><dt>{{ .label }}</dt><dd><ul>{{ range .items }}<li>{{ . }}</li>{{ end }}</ul></dd></div>{{ end }}
+      </dl>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ with $d.research }}
+{{ $n.Add "n" 1 }}
+<section id="research" class="section" aria-labelledby="h-research">
+  <div class="wrap section-grid">
+    {{ partial "section-head.html" (dict "n" ($n.Get "n") "id" "h-research" "title" (i18n "research_cases")) }}
+    <div class="section-body">
+      {{ partial "entry-list.html" (dict "pages" . "level" 3 "cta" (i18n "read_case")) }}
+      <p class="more"><a href="{{ "research/" | relLangURL }}">{{ i18n "all_research" }}</a></p>
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ with $d.contact }}
+{{ $n.Add "n" 1 }}
+<section id="contact" class="section" aria-labelledby="h-contact">
+  <div class="wrap section-grid">
+    {{ partial "section-head.html" (dict "n" ($n.Get "n") "id" "h-contact" "title" (.Params.heading | default (i18n "contact"))) }}
+    <div class="section-body">
+      {{ with .Content }}<div class="prose lead">{{ . }}</div>{{ end }}
+      {{ if or .Params.links $d.cv }}
+      <ul class="contact-list">
+        {{ range .Params.links }}<li><span class="k">{{ .label }}</span><a href="{{ .url }}" rel="noopener">{{ .text | default .url }}</a></li>{{ end }}
+        {{ with $d.cv }}<li><span class="k">CV</span><a href="{{ . }}" download>{{ i18n "download_cv" }}</a></li>{{ end }}
+      </ul>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+{{ end }}

@@ -1,0 +1,27 @@
+{{ define "main" }}
+<article>
+  <header class="wrap page-head">
+    <p class="crumb"><a href="{{ .CurrentSection.RelPermalink }}">← {{ i18n "back_research" }}</a></p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.intro | default .Description }}<p class="standfirst">{{ . | markdownify }}</p>{{ end }}
+    {{ if not .Date.IsZero }}
+    <p class="meta">{{ i18n "published" }} <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>{{ if ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }} · {{ i18n "updated" }} <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod | time.Format ":date_long" }}</time>{{ end }}</p>
+    {{ end }}
+    {{ with .Params.disclaimer }}<p class="disclaimer">{{ . | markdownify }}</p>{{ end }}
+  </header>
+  <div class="wrap article-grid">
+    {{ partial "toc.html" . }}
+    <div class="article-body prose">
+      {{ .Content }}
+      {{ with .Params.sources }}
+      <section class="sources" aria-labelledby="h-sources">
+        <h2 id="h-sources">{{ i18n "sources" }}</h2>
+        <ol>
+          {{ range . }}<li>{{ if .url }}<a href="{{ .url }}" rel="noopener">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}{{ with .publisher }}. {{ . }}{{ end }}{{ with .date }}, {{ . }}{{ end }}{{ with .accessed }} ({{ i18n "accessed" }} {{ . }}){{ end }}.{{ with .note }} {{ . | markdownify }}{{ end }}</li>{{ end }}
+        </ol>
+      </section>
+      {{ end }}
+    </div>
+  </div>
+</article>
+{{ end }}

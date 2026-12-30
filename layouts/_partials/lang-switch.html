@@ -1,0 +1,15 @@
+<ul class="langs" aria-label="{{ i18n "switch_label" }}">
+  {{- $page := . -}}
+  {{- range hugo.Sites -}}
+    {{- $code := .Language.Lang -}}
+    {{- if eq $code site.Language.Lang }}
+      <li><span aria-current="true">{{ upper $code }}<span class="vh"> {{ .Language.Label }}</span></span></li>
+    {{- else -}}
+      {{- $target := .Home -}}
+      {{- range $page.Translations }}{{ if eq .Language.Lang $code }}{{ $target = . }}{{ end }}{{ end }}
+      {{- $url := $target.RelPermalink -}}
+      {{- if eq $page.Kind "404" }}{{ $url = .Home.RelPermalink }}{{ end }}
+      <li><a href="{{ $url }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}">{{ upper $code }}<span class="vh"> {{ .Language.Label }}</span></a></li>
+    {{- end -}}
+  {{- end }}
+</ul>

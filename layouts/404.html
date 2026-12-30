@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{ $alt := cond (eq site.Language.Lang "en") "id" "en" }}
+<div class="wrap page-head notfound">
+  <p class="num" aria-hidden="true">404</p>
+  <h1>{{ i18n "nf_title" }}</h1>
+  <p>{{ i18n "nf_text" }}</p>
+  <p class="actions"><a class="btn" href="{{ site.Home.RelPermalink }}">{{ i18n "nf_home" }}</a></p>
+  <div class="alt" lang="{{ $alt }}">
+    <h2>{{ i18n "nf_alt_title" }}</h2>
+    <p>{{ i18n "nf_alt_text" }}</p>
+    {{ range hugo.Sites }}{{ if eq .Language.Lang $alt }}<p><a href="{{ .Home.RelPermalink }}">{{ i18n "nf_alt_home" }}</a></p>{{ end }}{{ end }}
+  </div>
+</div>
+{{ end }}
