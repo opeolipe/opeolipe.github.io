@@ -259,3 +259,4 @@ h3.sub { font-size: 1.35rem; font-style: italic; color: var(--forest); margin: 0
 .sources li { overflow-wrap: anywhere; scroll-margin-top: 1rem; }
 .sources li:target { background: var(--ivory-2); }
 .sources li a { word-break: break-word; }
+.foot-link { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
