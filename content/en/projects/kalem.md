@@ -6,5 +6,8 @@ bullets:
   - "Checks screenshots, QR codes, PDFs and APK files for common scam signals."
   - "I planned it, collected example use cases, tested it and launched it from Google AI Studio. It was built with AI tools."
   - "Not accuracy-tested: it can miss scams and flag harmless content."
-build: {render: never, list: always}
+summary: ""
+tags: []
+repo_url: ""
+screenshot: ""
 ---
