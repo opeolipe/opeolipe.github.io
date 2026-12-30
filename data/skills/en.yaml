@@ -1,0 +1,8 @@
+heading: "Skills include"
+groups:
+  - label: "Working skills"
+    text: "SQL, data analysis, BI dashboards, product management, product strategy, user research, requirements, cross-functional leadership"
+  - label: "Study and foundations"
+    text: "Python, security fundamentals, fraud typologies"
+  - label: "Currently developing"
+    text: "Wireshark, Splunk/ELK, practical fraud detection, phishing analysis, log analysis"

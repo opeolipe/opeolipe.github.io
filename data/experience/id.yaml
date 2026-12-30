@@ -1,0 +1,116 @@
+{
+ "items": [
+  {
+   "org": "Mekari",
+   "roles": [
+    {
+     "title": "Senior Product Manager 2",
+     "dates": "Jan 2024 - Des 2024",
+     "points": [
+      "Memimpin tim lintas fungsi merancang dan meluncurkan Talenta Recruitment, produk rekrutmen di platform HR Mekari.",
+      "Menilai risiko delivery dan dependensi bersama tim engineering dan QA.",
+      "Mengelola produk yang memproses data sensitif HR dan kandidat, sesuai ketentuan UU PDP."
+     ]
+    },
+    {
+     "title": "Senior Product Manager",
+     "dates": "Sep 2021 - Jan 2024",
+     "points": [
+      "Memimpin delivery bersama tim berisi 10 engineer, 3 QA, dan 2 designer.",
+      "Membangun dashboard analitik Talenta Insights. Adopsi (pengguna yang membukanya dan melakukan minimal 3 klik) naik lebih dari 50%.",
+      "Memimpin peluncuran Airene, tool analitik HR berbasis AI, dan mendapatkan empat pelanggan enterprise."
+     ]
+    }
+   ],
+   "location": "Remote"
+  },
+  {
+   "org": "Gojek",
+   "roles": [
+    {
+     "title": "Business Intelligence Analyst (digital marketing)",
+     "dates": "Nov 2019 - Jun 2020",
+     "points": [
+      "Membangun attribution tracking lintas negara dan menemukan anomali dalam dataset besar.",
+      "Melakukan analisis LTV, atribusi, dan segmentasi berbasis SQL.",
+      "Mengotomatisasi pekerjaan dengan SQL dan Facebook API, memangkas pekerjaan manual sebesar 40%.",
+      "Menginvestigasi ketidaksesuaian pelaporan bersama tim lintas fungsi."
+     ]
+    },
+    {
+     "title": "Growth Acquisition Manager",
+     "dates": "Jul 2018 - Nov 2019",
+     "points": [
+      "Menaikkan minimum pembelian voucher dari Rp0 menjadi Rp25.000 untuk mengatasi penyalahgunaan voucher, agar voucher dipakai pembeli sungguhan dan anggaran voucher tidak banyak terbuang."
+     ]
+    }
+   ],
+   "location": "Jabodetabek"
+  }
+ ],
+ "other_heading": "Peran lainnya",
+ "other": [
+  {
+   "org": "Zenius",
+   "roles": [
+    {
+     "title": "Performance Marketing Strategist",
+     "dates": "Jun 2021 - Jan 2022",
+     "points": [
+      "Menurunkan cost per install sebesar 65% dan membangun dashboard terpusat untuk performa marketing."
+     ]
+    }
+   ],
+   "location": "Remote"
+  },
+  {
+   "org": "Conversionlabs.id",
+   "roles": [
+    {
+     "title": "Co-founder",
+     "dates": "Nov 2020 - Nov 2021",
+     "points": [
+      "Workshop online untuk pemilik UMKM di Indonesia selama pandemi COVID: hingga 100 peserta per kelas, 2 angkatan, lalu silabusnya dilisensikan."
+     ]
+    }
+   ],
+   "location": "Remote"
+  },
+  {
+   "org": "Green Rebel Foods",
+   "roles": [
+    {
+     "title": "Digital Marketing Manager and Analyst",
+     "dates": "Agu 2020 - Okt 2020",
+     "points": []
+    }
+   ],
+   "location": "Jakarta"
+  },
+  {
+   "org": "Bank BTPN (Jenius)",
+   "roles": [
+    {
+     "title": "Campaign Manager",
+     "dates": "Mar 2017 - Jul 2018",
+     "points": [
+      "Kampanye untuk produk perbankan digital."
+     ]
+    }
+   ],
+   "location": "Jakarta"
+  },
+  {
+   "org": "Arcade",
+   "roles": [
+    {
+     "title": "Project Manager",
+     "dates": "Agu 2015 - Des 2016",
+     "points": [
+      "Menyelesaikan 15+ proyek senilai Rp500 juta, dengan tim hingga 10 orang."
+     ]
+    }
+   ]
+  }
+ ]
+}

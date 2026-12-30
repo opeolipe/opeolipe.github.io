@@ -1,0 +1,116 @@
+{
+ "items": [
+  {
+   "org": "Mekari",
+   "roles": [
+    {
+     "title": "Senior Product Manager 2",
+     "dates": "Jan 2024 - Dec 2024",
+     "points": [
+      "Led a cross-functional team to design and launch Talenta Recruitment, a hiring product on Mekari's HR platform.",
+      "Assessed delivery risks and dependencies with engineering and QA.",
+      "Managed products handling sensitive HR and candidate data, within UU PDP (Indonesia's data protection law) requirements."
+     ]
+    },
+    {
+     "title": "Senior Product Manager",
+     "dates": "Sep 2021 - Jan 2024",
+     "points": [
+      "Led delivery with a team of 10 engineers, 3 QA and 2 designers.",
+      "Built the Talenta Insights analytics dashboard. Adoption (users who opened it and made at least 3 clicks) grew by more than 50%.",
+      "Led the launch of Airene, an AI-powered HR analytics tool, gaining four enterprise customers."
+     ]
+    }
+   ],
+   "location": "Remote"
+  },
+  {
+   "org": "Gojek",
+   "roles": [
+    {
+     "title": "Business Intelligence Analyst (digital marketing)",
+     "dates": "Nov 2019 - Jun 2020",
+     "points": [
+      "Built attribution tracking across countries and identified anomalies in large datasets.",
+      "Ran SQL-based LTV, attribution and segmentation analyses.",
+      "Automated work with SQL and Facebook APIs, cutting manual work by 40%.",
+      "Investigated reporting discrepancies with cross-functional teams."
+     ]
+    },
+    {
+     "title": "Growth Acquisition Manager",
+     "dates": "Jul 2018 - Nov 2019",
+     "points": [
+      "Raised the voucher minimum purchase from Rp0 to Rp25,000 to address voucher abuse, so that real buyers would use the vouchers and less of the voucher budget would be wasted."
+     ]
+    }
+   ],
+   "location": "Jakarta area"
+  }
+ ],
+ "other_heading": "Other roles",
+ "other": [
+  {
+   "org": "Zenius",
+   "roles": [
+    {
+     "title": "Performance Marketing Strategist",
+     "dates": "Jun 2021 - Jan 2022",
+     "points": [
+      "Reduced cost per install by 65% and built a central marketing performance dashboard."
+     ]
+    }
+   ],
+   "location": "Remote"
+  },
+  {
+   "org": "Conversionlabs.id",
+   "roles": [
+    {
+     "title": "Co-founder",
+     "dates": "Nov 2020 - Nov 2021",
+     "points": [
+      "Online workshops for Indonesian UMKM (small business) owners during COVID: up to 100 participants per class, 2 cohorts, then licensed the syllabus."
+     ]
+    }
+   ],
+   "location": "Remote"
+  },
+  {
+   "org": "Green Rebel Foods",
+   "roles": [
+    {
+     "title": "Digital Marketing Manager and Analyst",
+     "dates": "Aug 2020 - Oct 2020",
+     "points": []
+    }
+   ],
+   "location": "Jakarta"
+  },
+  {
+   "org": "Bank BTPN (Jenius)",
+   "roles": [
+    {
+     "title": "Campaign Manager",
+     "dates": "Mar 2017 - Jul 2018",
+     "points": [
+      "Campaigns for a digital banking product."
+     ]
+    }
+   ],
+   "location": "Jakarta"
+  },
+  {
+   "org": "Arcade",
+   "roles": [
+    {
+     "title": "Project Manager",
+     "dates": "Aug 2015 - Dec 2016",
+     "points": [
+      "Delivered 15+ projects worth Rp500 million, with teams of up to 10."
+     ]
+    }
+   ]
+  }
+ ]
+}

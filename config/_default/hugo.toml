@@ -8,7 +8,7 @@ enableRobotsTXT = true
 [params]
   name = "Caroline Ratuolivia"
   # Google Analytics 4 measurement ID ("G-..."). Empty = no analytics code, no consent notice.
-  ga4 = ""
+  ga4 = "G-1GTVGCS98T"
 
 [languages.en]
   label = "English"

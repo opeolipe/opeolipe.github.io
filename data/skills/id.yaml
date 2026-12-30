@@ -1,0 +1,8 @@
+heading: "Keahlian mencakup"
+groups:
+  - label: "Keahlian kerja"
+    text: "SQL, analisis data, dashboard BI, product management, strategi produk, user research, requirements, kepemimpinan lintas fungsi"
+  - label: "Dipelajari, tingkat dasar"
+    text: "Python, dasar-dasar security, tipologi fraud"
+  - label: "Sedang dikembangkan"
+    text: "Wireshark, Splunk/ELK, praktik deteksi fraud, analisis phishing, analisis log"
