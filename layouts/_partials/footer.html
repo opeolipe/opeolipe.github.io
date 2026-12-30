@@ -1,7 +1,7 @@
 <footer class="footer">
   <div class="wrap footer-row">
     <p>&copy; {{ now.Year }} {{ site.Params.name }}</p>
-    <p>{{ i18n "last_updated" }} <time datetime="{{ now.Format "2006-01-02" }}">{{ now | time.Format ":date_long" }}</time></p>
+    <p>{{ i18n "last_updated" }} <time datetime="{{ now.Format "2006-01-02" }}">{{ now | time.Format "2 January 2006" }}</time></p>
     {{ if site.Params.ga4 }}<button type="button" class="linkish" data-consent-open hidden>{{ i18n "consent_change" }}</button>{{ end }}
   </div>
 </footer>
