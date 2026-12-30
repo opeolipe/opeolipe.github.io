@@ -8,4 +8,4 @@ links:
   - text: "GitHub"
     url: "https://github.com/opeolipe"
 ---
-Kirim email atau pesan kepada saya soal peran fraud and risk analyst.
+Kirim email atau pesan kepada saya mengenai peran fraud and risk analyst.
