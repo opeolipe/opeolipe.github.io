@@ -7,9 +7,9 @@
      "title": "Senior Product Manager 2",
      "dates": "Jan 2024 - Des 2024",
      "points": [
-      "Memimpin tim lintas fungsi untuk merancang dan meluncurkan Talenta Recruitment, produk rekrutmen di platform HR Mekari.",
+      "Memimpin tim lintas fungsi untuk membangun Talenta Recruitment versi baru dari nol dan meluncurkannya pada 2024, lalu menghentikan versi lama dan memindahkan datanya.",
       "Menilai risiko delivery dan dependensi bersama tim engineering dan QA.",
-      "Mengelola produk yang memproses data sensitif HR dan kandidat, sesuai ketentuan UU PDP."
+      "Mengelola produk yang menangani data sensitif HR dan kandidat, termasuk data pribadi (PII)."
      ]
     },
     {
@@ -17,7 +17,7 @@
      "dates": "Sep 2021 - Jan 2024",
      "points": [
       "Memimpin delivery bersama tim berisi 10 engineer, 3 QA, dan 2 designer.",
-      "Membangun dashboard analitik [Talenta Insights](https://talenta.co/fitur/hr-analytics/). Adopsi (pengguna yang membukanya dan melakukan minimal 3 klik) naik lebih dari 50%.",
+      "Membangun dashboard analitik [Talenta Insights](https://talenta.co/fitur/hr-analytics/).",
       "Membangun [Insights+](https://www.talenta.co/fitur/insights-plus/), add-on berbayar untuk laporan kustom, berdasarkan permintaan pengguna.",
       "Menyusun rencana dan strategi [Airene](https://www.talenta.co/fitur/airene/), salah satu fitur AI awal di Talenta, dan memimpin tim yang mengintegrasikannya ke analitik HR Talenta."
      ]
