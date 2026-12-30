@@ -97,7 +97,7 @@
       {{ range $d.skills }}
       <h3 class="sub">{{ .heading }}</h3>
       <dl class="skills">
-        {{ range .groups }}<div><dt>{{ .label }}</dt><dd>{{ with .text }}{{ . }}{{ else }}<ul>{{ range .items }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}</dd></div>{{ end }}
+        {{ range .groups }}<div><dt>{{ .label }}</dt><dd>{{ with .text }}{{ upper (substr . 0 1) }}{{ substr . 1 }}{{ else }}<ul>{{ range $i, $v := .items }}<li>{{ if eq $i 0 }}{{ upper (substr $v 0 1) }}{{ substr $v 1 }}{{ else }}{{ $v }}{{ end }}</li>{{ end }}</ul>{{ end }}</dd></div>{{ end }}
       </dl>
       {{ end }}
       {{ with $d.skillsNote }}<p class="skills-note">{{ . | markdownify }}</p>{{ end }}
