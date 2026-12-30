@@ -1,3 +1,6 @@
+{{- /* With consent given, gtag.js also tries https://www.google.com/g/collect. It is left blocked on
+purpose (only the google-analytics.com hosts are allowed), so the browser logs one CSP error after
+Accept. No gtag setting tried (signals and ad personalisation off, ads_data_redaction) stops the attempt. */ -}}
 {{- $script := "'self'" -}}{{- $connect := "'self'" -}}{{- $img := "'self' data:" -}}
 {{- if site.Params.ga4 -}}
   {{- $script = "'self' https://www.googletagmanager.com" -}}
