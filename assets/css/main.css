@@ -68,7 +68,7 @@ main:focus { outline: none; }
 .langs a { color: var(--muted); text-decoration: none; }
 .langs a:hover { text-decoration: underline; }
 .langs li > span { color: var(--ink); box-shadow: none; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; }
-@media (max-width: 30rem) { .nav { column-gap: .25rem; } .nav a { font-size: .84rem; } }
+@media (max-width: 30rem) { .nav { column-gap: .25rem; justify-content: space-between; } .nav a { font-size: .84rem; } }
 @media (min-width: 52rem) {
   .masthead-row { display: grid; grid-template-columns: 1fr auto auto; grid-template-areas: "brand nav langs"; min-height: 76px; }
   .masthead nav { width: auto; }
