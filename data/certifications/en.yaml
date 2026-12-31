@@ -11,8 +11,10 @@ groups:
     items:
       - name: "Udacity Data Analyst Nanodegree"
         status: "Completed"
+        url: "https://www.udacity.com/certificate/e/009296fc-3323-11eb-b8f8-5bbba5a847ee"
       - name: "Udacity Marketing Analytics Nanodegree"
         status: "Completed"
+        url: "https://www.udacity.com/certificate/e/e30be274-e551-11ea-8091-e3815bcdc50f"
   - label: "TryHackMe training"
     items:
       - name: "Pre-Security"
