@@ -8,7 +8,7 @@ enableRobotsTXT = true
 [params]
   name = "Caroline Ratuolivia"
   # CV file under static/, linked after the contact links in both contact lists. Empty = no CV link.
-  cv = ""
+  cv = "Caroline-Ratuolivia-CV.pdf"
   # Google Analytics 4 measurement ID ("G-..."). Empty = no analytics code, no consent notice.
   ga4 = "G-1GTVGCS98T"
 
