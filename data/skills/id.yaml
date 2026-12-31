@@ -1,8 +1,8 @@
 groups:
   - label: "Keahlian profesional"
-    text: "product management, strategi produk, business intelligence, SQL, analisis data, identifikasi anomali data, penelusuran ketidaksesuaian pelaporan, dashboard BI, user research, kepemimpinan lintas fungsi"
+    text: "Product management, strategi produk, business intelligence, SQL, analisis data, identifikasi anomali data, penelusuran ketidaksesuaian laporan, dashboard BI, user research, dan kepemimpinan lintas fungsi."
   - label: "Fondasi teknis"
     note: "Tingkat dasar"
-    text: "Python, dasar-dasar jaringan, dasar-dasar security, tipologi fraud"
-  - label: "Sedang dikembangkan"
-    text: "Wireshark, Splunk/ELK, analisis log, analisis phishing, deteksi fraud praktis"
+    text: "Python, dasar jaringan, dasar keamanan siber, dan tipologi fraud."
+  - label: "Sedang dipelajari"
+    text: "Wireshark, Splunk/ELK, analisis log, analisis phishing, dan praktik deteksi fraud."

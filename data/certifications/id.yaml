@@ -2,10 +2,10 @@ groups:
   - label: "Sertifikasi"
     items:
       - name: "CompTIA Security+"
-        status: "Diperoleh Okt 2026"
+        status: "Diperoleh pada Okt 2026"
         url: "https://www.credly.com/badges/0c66ad76-e86f-455c-9be8-829179c7530a/public_url"
       - name: "CompTIA Network+"
-        status: "Diperoleh Jun 2026"
+        status: "Diperoleh pada Jun 2026"
         url: "https://www.credly.com/badges/9da232f4-714e-4126-9e4b-b6d327692a91/public_url"
   - label: "Kursus"
     items:
@@ -24,4 +24,4 @@ groups:
       - name: "Advent of Cyber"
         status: "Selesai"
       - name: "SOC Level 1"
-        status: "Sedang berjalan"
+        status: "Sedang dipelajari"

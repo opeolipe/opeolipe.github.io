@@ -1,18 +1,18 @@
 ---
 title: "Kalem"
 weight: 1
-card: "Aplikasi web berbahasa Indonesia untuk mencari tanda penipuan pada pesan, gambar, dan file yang mencurigakan."
-problem: "Pesan, kode QR, atau APK yang mencurigakan bisa sulit dinilai sebelum orang membayar atau memasangnya."
-my_role: "Saya menentukan cakupan produk, mengumpulkan contoh kasus penggunaan, merencanakan fitur, menguji aplikasi, dan mengelola peluncurannya. Seluruh kodenya dihasilkan oleh AI di Google AI Studio."
+card: "Aplikasi web berbahasa Indonesia untuk membantu mengenali tanda-tanda penipuan dalam pesan, gambar, dan file yang mencurigakan."
+problem: "Pesan, kode QR, atau APK yang mencurigakan tidak selalu mudah dinilai sebelum seseorang menindaklanjutinya, misalnya dengan melakukan pembayaran atau memasang aplikasi."
+my_role: "Saya menentukan cakupan produk, mengumpulkan contoh kasus penggunaan, merencanakan fitur, menguji aplikasi, dan mengelola peluncurannya. Seluruh kode aplikasi dibuat oleh AI menggunakan Google AI Studio."
 how_it_works:
-  - "Menerima pesan, screenshot, kode QR, serta file PDF dan APK."
-  - "Menggunakan pemeriksaan berbasis aturan untuk menelaah kata-kata dalam pesan, pola link yang mencurigakan, data QRIS, dan izin APK."
-  - "File dibaca di browser Anda, tidak diunggah."
-  - "Jika tidak menemukan tanda, aplikasi mengingatkan bahwa hasil itu bukan jaminan aman."
-limits: "Akurasi Kalem belum diuji. Aplikasi ini bisa meloloskan penipuan atau menandai konten yang tidak berbahaya. Kalem tidak memeriksa database malware, sehingga hasilnya bukan bukti bahwa suatu file atau pesan aman."
+  - "Menerima pesan, tangkapan layar, kode QR, serta file PDF dan APK."
+  - "Menggunakan pemeriksaan berbasis aturan untuk menelaah kata-kata dalam pesan, pola tautan yang mencurigakan, data QRIS, dan izin APK."
+  - "File dibaca langsung di browser dan tidak diunggah."
+  - "Jika tidak menemukan tanda-tanda risiko, aplikasi tetap mengingatkan bahwa hasil pemeriksaan bukan jaminan bahwa file atau pesan tersebut aman."
+limits: "Akurasi Kalem belum diuji. Aplikasi ini bisa saja tidak mendeteksi penipuan atau justru menandai konten yang sebenarnya tidak berbahaya. Kalem tidak memeriksa database malware, jadi hasil pemeriksaannya tidak membuktikan bahwa suatu file atau pesan aman."
 shows:
   - "Perencanaan produk"
-  - "Perumusan kasus penggunaan"
+  - "Penyusunan skenario penggunaan"
   - "Pengujian aplikasi"
   - "Peluncuran produk"
 snapshot_label: ""
@@ -21,7 +21,7 @@ summary: ""
 tags: []
 repo_url: ""
 screenshot: "kalem-result.webp"
-screenshot_alt: "Hasil Kalem untuk pesan fiktif: risiko tinggi terdeteksi, dengan alasan antara lain permintaan kode SMS, ancaman pemblokiran akun, dan desakan untuk segera bertindak."
-screenshot_caption: "Contoh keluaran Kalem dari pesan penipuan fiktif. Aplikasi ini berbahasa Indonesia, dan hasilnya bisa tidak akurat."
+screenshot_alt: "Hasil pemeriksaan Kalem untuk pesan penipuan fiktif: risiko tinggi terdeteksi, dengan alasan antara lain permintaan kode SMS, ancaman pemblokiran akun, dan desakan untuk segera bertindak."
+screenshot_caption: "Contoh hasil pemeriksaan Kalem menggunakan pesan penipuan fiktif. Aplikasi ini berbahasa Indonesia, dan hasil pemeriksaannya belum tentu akurat."
 screenshot_size: "narrow"
 ---

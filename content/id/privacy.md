@@ -11,7 +11,7 @@ Jika Anda setuju, yang dicatat adalah halaman yang Anda buka, statistik kunjunga
 
 **Cookie.** Cookie `_ga` dipakai untuk membedakan pengunjung, dan `_ga_1GTVGCS98T` untuk menjaga status kunjungan. Keduanya dapat bertahan hingga 2 tahun. Fitur iklan (Google signals dan personalisasi iklan) dinonaktifkan. Pilihan Anda disimpan di local storage browser.
 
-**Mengubah pilihan.** Gunakan "Atur analitik" di bagian bawah halaman. Jika Anda memilih Tolak, cookie Analytics dihapus.
+**Mengubah pilihan.** Gunakan "Preferensi analitik" di bagian bawah halaman. Jika Anda memilih Tolak, cookie Analytics dihapus.
 
 **Hosting.** Situs ini di-hosting di GitHub Pages. GitHub mencatat dan menyimpan alamat IP pengunjung demi keamanan, apa pun pilihan Anda di sini.
 
