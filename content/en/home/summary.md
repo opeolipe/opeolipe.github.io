@@ -1,4 +1,6 @@
 ---
 title: Summary
 ---
-I'm Caroline (I go by Olive), fluent in Indonesian and English. I have nine years of work experience, including product management, BI and growth analytics. I'm looking for remote fraud and risk analyst roles, or security and data analyst roles in fintech or security, while I continue learning security and fraud detection.
+I'm Caroline (I go by Olive). At Mekari, I led cross-functional product initiatives. At Gojek, I worked in business intelligence, using SQL to analyze data, identify anomalies, and investigate reporting discrepancies.
+
+I work in Indonesian and English and am open to remote opportunities in fraud and risk analytics, as well as related security and data analyst roles.

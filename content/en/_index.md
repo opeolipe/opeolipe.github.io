@@ -1,8 +1,11 @@
 ---
 title: "Caroline Ratuolivia"
-seo_title: "Caroline Ratuolivia | Product, data, fraud and risk analytics"
-description: "Product and data professional in Bali with CompTIA Security+ and Network+, looking for remote fraud and risk analyst roles."
+seo_title: "Caroline Ratuolivia | Product & data, moving into fraud and risk"
+description: "9 years of work experience, including product management and BI, moving into fraud and risk analytics. Security+ and Network+. Open to remote work."
 hero:
-  headline: "Product and data professional moving into fraud and risk analytics."
+  headline: "Product, Data & Risk Analytics"
+  direction: "I bring nine years of professional experience, including product management, business intelligence, and growth analytics. I'm now applying that experience to fraud and risk analytics, building on a growing foundation in cybersecurity."
+  # Line drawn under the headline on the preview image, and used in its alt text.
+  og_direction: "Applying product and data experience to fraud and risk"
   location: "Bali, Indonesia"
 ---

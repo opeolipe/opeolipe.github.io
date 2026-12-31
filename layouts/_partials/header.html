@@ -3,13 +3,13 @@
 <header class="masthead">
   <div class="wrap masthead-row">
     <a class="brand" href="{{ $home }}"{{ if .IsHome }} aria-current="page"{{ end }}>{{ site.Params.name }}</a>
-    {{ $training := or $d.certs $d.skills }}
-    {{ if or $training $d.projects $d.experience $d.education $d.research $d.contact $d.cv }}
+    {{ $skills := or $d.certs $d.skills }}
+    {{ if or $skills $d.projects $d.experience $d.education $d.research $d.contact $d.cv }}
     <nav aria-label="{{ i18n "nav_label" }}">
       <ul class="nav">
-        {{ if $training }}<li><a href="{{ $home }}#training">{{ i18n "nav_training" }}</a></li>{{ end }}
         {{ with $d.projects }}<li><a href="{{ $home }}#projects">{{ i18n "projects" }}</a></li>{{ end }}
         {{ if $d.experience }}<li><a href="{{ $home }}#experience">{{ i18n "experience" }}</a></li>{{ end }}
+        {{ if $skills }}<li><a href="{{ $home }}#skills">{{ i18n "nav_skills" }}</a></li>{{ end }}
         {{ if $d.education }}<li><a href="{{ $home }}#education">{{ i18n "education" }}</a></li>{{ end }}
         {{ with $d.research }}<li><a href="{{ "research/" | relLangURL }}"{{ if eq $.Section "research" }} aria-current="{{ if $.IsSection }}page{{ else }}true{{ end }}"{{ end }}>{{ i18n "research" }}</a></li>{{ end }}
         {{ with $d.contact }}<li><a href="{{ $home }}#contact">{{ i18n "contact" }}</a></li>{{ end }}

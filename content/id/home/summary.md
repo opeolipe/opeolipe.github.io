@@ -1,4 +1,6 @@
 ---
 title: Ringkasan
 ---
-Saya Caroline, biasa dipanggil Olive, dan fasih berbahasa Indonesia dan Inggris. Saya punya sembilan tahun pengalaman kerja, termasuk di product management, BI, dan growth analytics. Saya mencari peran remote sebagai fraud and risk analyst, atau security analyst dan data analyst di fintech atau security, sambil terus belajar security dan deteksi fraud.
+Saya Caroline, biasa dipanggil Olive. Di Mekari, saya memimpin inisiatif produk lintas fungsi. Di Gojek, saya bekerja di bidang business intelligence, menggunakan SQL untuk menganalisis data, mengidentifikasi anomali, dan menelusuri ketidaksesuaian pelaporan.
+
+Saya bekerja dalam bahasa Indonesia dan Inggris, serta terbuka untuk peluang remote di bidang fraud and risk analytics, maupun posisi security analyst dan data analyst yang terkait.

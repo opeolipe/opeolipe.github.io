@@ -8,4 +8,4 @@ links:
   - text: "GitHub"
     url: "https://github.com/opeolipe"
 ---
-Email or message me about fraud and risk analyst roles.
+Email or message me about fraud and risk analytics roles, or related security and data analyst roles.

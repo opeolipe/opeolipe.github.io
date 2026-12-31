@@ -7,7 +7,21 @@
       <div class="who">
         <h1 id="name">{{ site.Params.name }}</h1>
         {{ with $hero.headline }}<p class="headline">{{ . }}</p>{{ end }}
+        {{ with $hero.direction }}<p class="direction">{{ . | markdownify }}</p>{{ end }}
+        {{ if or $d.projects $d.contact $d.cv }}
+        <p class="actions">
+          {{ if $d.projects }}<a class="btn" href="#projects">{{ i18n "cta_projects" }}</a>{{ end }}
+          {{ if $d.contact }}<a class="btn btn-quiet" href="#contact">{{ i18n "cta_contact" }}</a>{{ end }}
+          {{ with $d.cv }}<a class="btn btn-quiet" href="{{ . }}" download>{{ i18n "download_cv" }}</a>{{ end }}
+        </p>
+        {{ end }}
       </div>
+      {{ with $d.summary }}{{ if .Content }}
+      <div id="about" class="summary prose">
+        <h2 class="vh">{{ .Params.heading | default (i18n "summary") }}</h2>
+        {{ .Content }}
+      </div>
+      {{ end }}{{ end }}
       {{ $links := slice }}{{ with $d.contact }}{{ $links = .Params.links | default slice }}{{ end }}
       {{ if or $hero.location $links }}
       <ul class="reach">
@@ -16,60 +30,40 @@
         {{ range $links }}{{ if not (hasPrefix .url "mailto:") }}{{ partial "contact-links.html" (slice .) }}{{ end }}{{ end }}
       </ul>
       {{ end }}
-      {{ with $d.summary }}{{ if .Content }}
-      <div id="about" class="summary prose">
-        <h2 class="vh">{{ .Params.heading | default (i18n "summary") }}</h2>
-        {{ .Content }}
-      </div>
-      {{ end }}{{ end }}
     </div>
-    {{ with $d.cv }}<p class="actions"><a class="btn" href="{{ . }}" download>{{ i18n "download_cv" }}</a></p>{{ end }}
   </div>
 </section>
 
 {{ $n := newScratch }}{{ $n.Set "n" 0 }}
 
-{{ if or $d.certs $d.skills }}
-{{ $n.Add "n" 1 }}
-<section id="training" class="section" aria-labelledby="h-training">
-  <div class="wrap section-grid">
-    {{ partial "section-head.html" (dict "n" ($n.Get "n") "id" "h-training" "title" (i18n "training_certs")) }}
-    <div class="section-body">
-      {{ with $d.certs }}
-      <ul class="certs">
-        {{ range . }}{{ $name := .name | markdownify }}
-        <li><span class="cert-name">{{ $name }}</span>{{ with .url }} <a href="{{ . }}" rel="noopener">{{ i18n "verify" }}<span class="vh">: {{ $name }}</span></a>{{ end }}</li>
-        {{ end }}
-      </ul>
-      {{ end }}
-      {{ with $d.skills }}
-      <h3 class="sub">{{ $d.skillsHeading | default (i18n "skills_include") }}</h3>
-      <dl class="skills">
-        {{ range . }}<div><dt>{{ .label }}</dt><dd>{{ with .text }}{{ upper (substr . 0 1) }}{{ substr . 1 }}{{ else }}{{ $t := delimit .items ", " }}{{ upper (substr $t 0 1) }}{{ substr $t 1 }}{{ end }}</dd></div>{{ end }}
-      </dl>
-      {{ end }}
-      {{ with $d.skillsNote }}<p class="skills-note">{{ . | markdownify }}</p>{{ end }}
-    </div>
-  </div>
-</section>
-{{ end }}
-
 {{ with $d.projects }}
 {{ $n.Add "n" 1 }}
 <section id="projects" class="section" aria-labelledby="h-projects">
   <div class="wrap section-grid">
-    {{ partial "section-head.html" (dict "n" ($n.Get "n") "id" "h-projects" "title" (i18n "practical_projects")) }}
+    {{ partial "section-head.html" (dict "n" ($n.Get "n") "id" "h-projects" "title" (i18n "selected_projects")) }}
     <div class="section-body">
       <ul class="projects">
         {{ range . }}
         <li class="project">
           <h3>{{ .title }}</h3>
-          {{ if .summary }}<p>{{ .summary | markdownify }}</p>
-          {{ else }}{{ with .card }}<p>{{ . | markdownify }}</p>{{ end }}
-          {{ with .bullets }}<ul class="bullets">{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>{{ end }}{{ end }}
-          {{ with .tags }}<ul class="tags">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
-          {{ if .shot }}{{ partial "screenshot.html" (dict "img" .shot "title" .title) }}{{ end }}
-          {{ $title := .title }}{{ with .repo }}<p class="ext"><a href="{{ . }}" rel="noopener">{{ i18n "view_github" }} <span aria-hidden="true">→</span><span class="vh">: {{ $title }}</span></a></p>{{ end }}
+          <div class="project-body{{ if and .shot .size }} beside{{ end }}">
+            <div>
+              {{ with .overview }}<p>{{ . | markdownify }}</p>{{ end }}
+              {{ if or .problem .myRole .how .limits .shows (and .snapshotLabel .snapshot) }}
+              <dl class="parts">
+                {{ with .problem }}<div><dt>{{ i18n "part_problem" }}</dt><dd>{{ . | markdownify }}</dd></div>{{ end }}
+                {{ with .myRole }}<div><dt>{{ i18n "part_role" }}</dt><dd>{{ . | markdownify }}</dd></div>{{ end }}
+                {{ with .how }}<div><dt>{{ i18n "part_how" }}</dt><dd><ul class="bullets">{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul></dd></div>{{ end }}
+                {{ with .limits }}<div><dt>{{ i18n "part_limits" }}</dt><dd>{{ . | markdownify }}</dd></div>{{ end }}
+                {{ with .shows }}<div><dt>{{ i18n "part_shows" }}</dt><dd><ul class="tags">{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul></dd></div>{{ end }}
+                {{ if and .snapshotLabel .snapshot }}<div><dt>{{ .snapshotLabel }}</dt><dd>{{ .snapshot | markdownify }}</dd></div>{{ end }}
+              </dl>
+              {{ end }}
+              {{ with .tags }}<ul class="tags">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+              {{ $title := .title }}{{ with .repo }}<p class="ext"><a href="{{ . }}" rel="noopener">{{ i18n "view_github" }} <span aria-hidden="true">→</span><span class="vh">: {{ $title }}</span></a></p>{{ end }}
+            </div>
+            {{ if .shot }}{{ partial "screenshot.html" (dict "img" .shot "title" .title "alt" .alt "caption" .caption "size" .size) }}{{ end }}
+          </div>
         </li>
         {{ end }}
       </ul>
@@ -89,6 +83,32 @@
       <h3 class="sub">{{ $d.otherHeading | default (i18n "other_roles") }}</h3>
       <ol class="jobs compact">{{ range . }}{{ partial "org.html" (dict "job" . "level" 4) }}{{ end }}</ol>
       {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ if or $d.certs $d.skills }}
+{{ $n.Add "n" 1 }}
+<section id="skills" class="section" aria-labelledby="h-skills">
+  <span id="training" class="anchor"></span>
+  <div class="wrap section-grid">
+    {{ partial "section-head.html" (dict "n" ($n.Get "n") "id" "h-skills" "title" (i18n "skills_learning")) }}
+    <div class="section-body">
+      {{ with $d.skills }}
+      <dl class="skills">
+        {{ range . }}<div><dt>{{ .label }}{{ with .note }} <span class="skill-note">{{ . }}</span>{{ end }}</dt><dd>{{ with .text }}{{ upper (substr . 0 1) }}{{ substr . 1 }}{{ else }}{{ $t := delimit .items ", " }}{{ upper (substr $t 0 1) }}{{ substr $t 1 }}{{ end }}</dd></div>{{ end }}
+      </dl>
+      {{ end }}
+      {{ with $d.skillsNote }}<p class="skills-note">{{ . | markdownify }}</p>{{ end }}
+      {{ range $d.certs }}{{ if .items }}
+      <h3 class="sub">{{ .label }}</h3>
+      <ul class="certs">
+        {{ range .items }}{{ $name := .name | markdownify }}
+        <li><span class="cert-name">{{ $name }}{{ with .status }} <span class="cert-status">{{ . }}</span>{{ end }}</span>{{ with .url }} <a href="{{ . }}" rel="noopener">{{ i18n "verify" }}<span class="vh">: {{ $name }}</span></a>{{ end }}</li>
+        {{ end }}
+      </ul>
+      {{ end }}{{ end }}
     </div>
   </div>
 </section>

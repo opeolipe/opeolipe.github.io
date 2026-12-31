@@ -7,9 +7,9 @@ This site is run by Caroline Ratuolivia.
 
 **Analytics.** Google Analytics 4 loads only if you choose Accept. Until then, or if you choose Decline, the site does not load it.
 
-If you accept, it records the pages you view, visit statistics, your approximate location, and your browser and device type. It may also record scrolling, file downloads and clicks on links to other sites. Google says Analytics 4 does not log or store IP addresses. Google processes this data and may do so outside Indonesia.
+If you accept, it records the pages you view, visit statistics, your approximate location, and your browser and device type. It may also record scrolling, file downloads, and clicks on links to other sites. Google says Analytics 4 does not log or store IP addresses. Google processes this data and may do so outside Indonesia.
 
-**Cookies.** It sets `_ga` to tell visitors apart and `_ga_1GTVGCS98T` to keep track of a visit. Both can last up to 2 years. Advertising features (Google signals and ad personalisation) are switched off. Your choice is saved in your browser's local storage.
+**Cookies.** It sets `_ga` to tell visitors apart and `_ga_1GTVGCS98T` to keep track of a visit. Both can last up to 2 years. Advertising features (Google signals and ad personalization) are switched off. Your choice is saved in your browser's local storage.
 
 **Changing your choice.** Use "Analytics choices" in the footer. Choosing Decline removes the Analytics cookies.
 

@@ -1,9 +1,17 @@
+{{- /* A narrow WebP up to 900px wide is served as it is: re-encoding blurs small text and saves
+nothing. Other images are resized to WebP with a srcset. */ -}}
 {{- $img := .img -}}
-{{- $max := math.Min $img.Width 1600 | int -}}
+{{- $full := $img -}}
 {{- $set := slice -}}
-{{- range slice 480 800 1200 -}}
-  {{- if lt . $max }}{{ $r := $img.Resize (printf "%dx webp" .) }}{{ $set = $set | append (printf "%s %dw" $r.RelPermalink .) }}{{ end -}}
+{{- if not (and .size (eq $img.MediaType.SubType "webp") (le $img.Width 900)) -}}
+  {{- $max := math.Min $img.Width 1600 | int -}}
+  {{- range slice 480 800 1200 -}}
+    {{- if lt . $max }}{{ $r := $img.Resize (printf "%dx webp" .) }}{{ $set = $set | append (printf "%s %dw" $r.RelPermalink .) }}{{ end -}}
+  {{- end -}}
+  {{- $full = $img.Resize (printf "%dx webp" $max) -}}
+  {{- $set = $set | append (printf "%s %dw" $full.RelPermalink $max) -}}
 {{- end -}}
-{{- $full := $img.Resize (printf "%dx webp" $max) -}}
-{{- $set = $set | append (printf "%s %dw" $full.RelPermalink $max) -}}
-<img class="shot" src="{{ $full.RelPermalink }}" srcset="{{ delimit $set ", " | safeHTMLAttr }}" sizes="(min-width: 60rem) 44rem, 100vw" width="{{ $full.Width }}" height="{{ $full.Height }}" alt="{{ i18n "screenshot_alt" .title }}" loading="lazy" decoding="async">
+<figure class="evidence{{ with .size }} evidence-{{ . }}{{ end }}">
+  <img class="shot" src="{{ $full.RelPermalink }}"{{ with $set }} srcset="{{ delimit . ", " | safeHTMLAttr }}" sizes="(min-width: 60rem) 44rem, 100vw"{{ end }} width="{{ $full.Width }}" height="{{ $full.Height }}" alt="{{ .alt | default (i18n "screenshot_alt" .title) }}" loading="lazy" decoding="async">
+  {{ with .caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>

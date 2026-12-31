@@ -7,19 +7,19 @@
      "title": "Senior Product Manager 2",
      "dates": "Jan 2024 - Des 2024",
      "points": [
-      "Memimpin tim lintas fungsi untuk membangun Talenta Recruitment versi baru dari nol dan meluncurkannya pada 2024, lalu menghentikan versi lama dan memindahkan datanya.",
-      "Menilai risiko delivery dan dependensi bersama tim engineering dan QA.",
-      "Mengelola produk yang menangani data sensitif HR dan kandidat, termasuk data pribadi (PII)."
+      "Memimpin pengembangan dan peluncuran (2024) produk Talenta Recruitment baru yang dibangun dari nol, lalu penghentian produk pendahulunya dan migrasi datanya.",
+      "Menilai risiko dan dependensi pengerjaan proyek bersama tim engineering dan QA.",
+      "Mengelola produk yang menangani data sensitif HR dan kandidat (PII)."
      ]
     },
     {
      "title": "Senior Product Manager",
      "dates": "Sep 2021 - Jan 2024",
      "points": [
-      "Memimpin delivery bersama tim berisi 10 engineer, 3 QA, dan 2 designer.",
-      "Membangun dashboard analitik [Talenta Insights](https://talenta.co/fitur/hr-analytics/).",
-      "Membangun [Insights+](https://www.talenta.co/fitur/insights-plus/), add-on berbayar untuk laporan kustom, berdasarkan permintaan pengguna.",
-      "Menyusun rencana dan strategi [Airene](https://www.talenta.co/fitur/airene/), salah satu fitur AI awal di Talenta, dan memimpin tim yang mengintegrasikannya ke analitik HR Talenta."
+      "Memimpin delivery bersama tim beranggotakan 10 engineer, 3 QA, dan 2 designer.",
+      "Menghadirkan dashboard analitik HR [Talenta Insights](https://www.talenta.co/fitur/hr-analytics/).",
+      "Mengembangkan [Insights+](https://www.talenta.co/fitur/insights-plus/), add-on berbayar untuk pelaporan kustom, berdasarkan permintaan pengguna.",
+      "Menentukan strategi produk [Airene](https://www.talenta.co/fitur/airene/), salah satu fitur AI awal di Talenta, dan memimpin tim yang mengintegrasikannya ke analitik HR Talenta."
      ]
     }
    ],
@@ -32,17 +32,17 @@
      "title": "Business Intelligence Analyst (digital marketing)",
      "dates": "Nov 2019 - Jun 2020",
      "points": [
-      "Membangun attribution tracking lintas negara dan menemukan anomali dalam dataset besar.",
-      "Melakukan analisis LTV, atribusi, dan segmentasi berbasis SQL.",
-      "Mengotomatisasi pekerjaan dengan SQL dan Facebook API.",
-      "Menginvestigasi ketidaksesuaian pelaporan bersama tim lintas fungsi."
+      "Menemukan anomali data dalam dataset besar dan menelusuri ketidaksesuaian pelaporan bersama tim lintas fungsi.",
+      "Membangun attribution tracking lintas negara.",
+      "Menganalisis customer lifetime value (LTV), atribusi, dan segmentasi dengan SQL.",
+      "Mengotomatisasi pekerjaan dengan SQL dan Facebook API."
      ]
     },
     {
      "title": "Growth Acquisition Manager",
      "dates": "Jul 2018 - Nov 2019",
      "points": [
-      "Ikut menangani aturan minimum pembelian voucher untuk mengatasi penyalahgunaan voucher."
+      "Turut menerapkan aturan minimum pembelian voucher untuk mengatasi penyalahgunaan voucher."
      ]
     }
    ],
@@ -58,7 +58,7 @@
      "title": "Performance Marketing Strategist",
      "dates": "Jun 2021 - Jan 2022",
      "points": [
-      "Membangun dashboard terpusat untuk performa marketing."
+      "Menghadirkan dashboard terpusat untuk performa marketing."
      ]
     }
    ],
@@ -71,7 +71,7 @@
      "title": "Co-founder",
      "dates": "Nov 2020 - Nov 2021",
      "points": [
-      "Workshop online untuk pemilik UMKM di Indonesia selama pandemi COVID: hingga 100 peserta per kelas, 2 angkatan, lalu silabusnya dilisensikan."
+      "Workshop online untuk pemilik UMKM di Indonesia selama pandemi COVID: hingga 100 peserta per kelas dan 2 angkatan; silabusnya kemudian dilisensikan."
      ]
     }
    ],
@@ -95,7 +95,7 @@
      "title": "Campaign Manager",
      "dates": "Mar 2017 - Jul 2018",
      "points": [
-      "Kampanye untuk produk perbankan digital."
+      "Menjalankan kampanye untuk produk perbankan digital."
      ]
     }
    ],
@@ -108,7 +108,7 @@
      "title": "Project Manager",
      "dates": "Agu 2015 - Des 2016",
      "points": [
-      "Menyelesaikan 15+ proyek, dengan tim hingga 10 orang."
+      "Menyelesaikan 15+ proyek, dengan tim beranggotakan hingga 10 orang."
      ]
     }
    ]

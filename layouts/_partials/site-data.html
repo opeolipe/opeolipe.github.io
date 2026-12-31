@@ -3,11 +3,11 @@
 {{ $projects := partial "projects.html" . }}
 {{ $research := where site.RegularPages "Section" "research" }}
 {{ $exp := index (hugo.Data.experience | default dict) $lang | default dict }}
-{{ $certs := slice }}{{ with index (hugo.Data.certifications | default dict) $lang }}{{ $certs = .items | default slice }}{{ end }}
+{{ $certs := slice }}{{ with index (hugo.Data.certifications | default dict) $lang }}{{ $certs = .groups | default slice }}{{ end }}
 {{ $skills := index (hugo.Data.skills | default dict) $lang | default dict }}
 {{ $education := slice }}{{ with index (hugo.Data.education | default dict) $lang }}{{ $education = .items | default slice }}{{ end }}
 {{ $summary := site.GetPage "/home/summary" }}
 {{ $contact := site.GetPage "/home/contact" }}
 {{ $cv := "" }}
 {{ with $home.Params.cv }}{{ if fileExists (printf "static/%s" (strings.TrimPrefix "/" .)) }}{{ $cv = relURL (strings.TrimPrefix "/" .) }}{{ else }}{{ warnf "cv file not found under static/: %s" . }}{{ end }}{{ end }}
-{{ return dict "projects" $projects "research" $research "experience" ($exp.items | default slice) "otherHeading" $exp.other_heading "other" ($exp.other | default slice) "certs" $certs "skills" ($skills.groups | default slice) "skillsHeading" $skills.heading "skillsNote" $skills.note "education" $education "summary" $summary "contact" $contact "cv" $cv }}
+{{ return dict "projects" $projects "research" $research "experience" ($exp.items | default slice) "otherHeading" $exp.other_heading "other" ($exp.other | default slice) "certs" $certs "skills" ($skills.groups | default slice) "skillsNote" $skills.note "education" $education "summary" $summary "contact" $contact "cv" $cv }}
