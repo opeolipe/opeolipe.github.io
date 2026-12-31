@@ -16,7 +16,7 @@
      "title": "Senior Product Manager",
      "dates": "Sep 2021 - Jan 2024",
      "points": [
-      "Memimpin pengembangan produk bersama tim yang terdiri dari 10 engineer, 3 QA, dan 2 desainer.",
+      "Memimpin pengembangan produk bersama tim yang terdiri dari 10 engineer, 3 anggota QA, dan 2 desainer.",
       "Meluncurkan dashboard analitik HR [Talenta Insights](https://www.talenta.co/fitur/hr-analytics/).",
       "Mengembangkan [Insights+](https://www.talenta.co/fitur/insights-plus/), fitur tambahan berbayar untuk laporan kustom, berdasarkan permintaan pengguna.",
       "Menentukan strategi produk [Airene](https://www.talenta.co/fitur/airene/), salah satu fitur AI awal di Talenta, serta memimpin tim yang mengintegrasikannya ke dalam analitik HR Talenta."
@@ -35,14 +35,14 @@
       "Mengidentifikasi anomali dalam dataset besar dan menelusuri ketidaksesuaian laporan bersama tim lintas fungsi.",
       "Membangun attribution tracking lintas negara.",
       "Menganalisis customer lifetime value (LTV), atribusi, dan segmentasi menggunakan SQL.",
-      "Mengotomatisasi pekerjaan menggunakan SQL dan Facebook API."
+      "Mengotomatisasi berbagai tugas menggunakan SQL dan Facebook API."
      ]
     },
     {
      "title": "Growth Acquisition Manager",
      "dates": "Jul 2018 - Nov 2019",
      "points": [
-      "Menentukan batas minimum pembelian voucher untuk mengurangi penyalahgunaan, berdasarkan riset pengguna dan perilaku belanja, lalu mengujinya sebelum peluncuran penuh."
+      "Menetapkan batas minimum pembelian voucher untuk mengurangi penyalahgunaan voucher, berdasarkan riset pengguna dan perilaku belanja, lalu mengujinya sebelum peluncuran penuh."
      ]
     }
    ],

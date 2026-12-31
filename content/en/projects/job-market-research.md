@@ -8,8 +8,8 @@ how_it_works:
   - "Collects postings from job-board APIs, including [Himalayas](https://himalayas.app), and selected company career pages each day."
   - "Uses text patterns to identify mentions of skills, certifications, and years of experience."
   - "Removes duplicates by matching job titles and company names, then saves the results to CSV files."
-  - "Logs a daily digest and a Monday report, and records failed requests."
-limits: "A skill being mentioned in a posting does not mean it is a requirement. Text patterns can misclassify mentions, and matching by job title and company can merge separate openings. The sources do not cover the entire job market."
+  - "Logs a daily digest and a Monday report, along with failed requests."
+limits: "A skill being mentioned in a posting does not mean it is a requirement. Text matching can misclassify skills and certifications, and matching by job title and company can merge separate openings. The sources do not cover the entire job market."
 shows:
   - "Research design"
   - "Data source selection"

@@ -1,8 +1,7 @@
 groups:
   - label: "Professional skills"
     text: "Product management, product strategy, business intelligence, SQL, data analysis, identifying data anomalies, investigating reporting discrepancies, BI dashboards, user research, and cross-functional leadership."
-  - label: "Technical foundations"
-    note: "Basic level"
+  - label: "Technical foundations (basic)"
     text: "Python, networking fundamentals, security fundamentals, and fraud typologies."
   - label: "Currently learning"
     text: "Wireshark, Splunk/ELK, log analysis, phishing analysis, and practical fraud detection."

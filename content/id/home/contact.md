@@ -8,4 +8,4 @@ links:
   - text: "GitHub"
     url: "https://github.com/opeolipe"
 ---
-Saya terbuka untuk peluang di bidang fraud and risk analytics, maupun posisi security analyst atau data analyst yang relevan. Silakan hubungi saya melalui email atau LinkedIn.
+Untuk peluang di bidang fraud and risk analytics maupun posisi security analyst dan data analyst yang relevan, silakan hubungi saya melalui email atau LinkedIn.
