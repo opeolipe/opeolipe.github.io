@@ -8,11 +8,10 @@
         <h1 id="name">{{ site.Params.name }}</h1>
         {{ with $hero.headline }}<p class="headline">{{ . }}</p>{{ end }}
         {{ with $hero.direction }}<p class="direction">{{ . | markdownify }}</p>{{ end }}
-        {{ if or $d.projects $d.contact $d.cv }}
+        {{ if or $d.projects $d.contact }}
         <p class="actions">
           {{ if $d.projects }}<a class="btn" href="#projects">{{ i18n "cta_projects" }}</a>{{ end }}
           {{ if $d.contact }}<a class="btn btn-quiet" href="#contact">{{ i18n "cta_contact" }}</a>{{ end }}
-          {{ with $d.cv }}<a class="btn btn-quiet" href="{{ . }}" download>{{ i18n "download_cv" }}</a>{{ end }}
         </p>
         {{ end }}
       </div>
@@ -22,7 +21,7 @@
         {{ .Content }}
       </div>
       {{ end }}{{ end }}
-      {{ $links := slice }}{{ with $d.contact }}{{ $links = .Params.links | default slice }}{{ end }}
+      {{ $links := $d.links }}
       {{ if or $hero.location $links }}
       <ul class="reach">
         {{ range $links }}{{ if hasPrefix .url "mailto:" }}{{ partial "contact-links.html" (slice .) }}{{ end }}{{ end }}
@@ -143,10 +142,9 @@
     {{ partial "section-head.html" (dict "n" ($n.Get "n") "id" "h-contact" "title" (.Params.heading | default (i18n "contact"))) }}
     <div class="section-body">
       {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
-      {{ if or .Params.links $d.cv }}
+      {{ with $d.links }}
       <ul class="contact-list">
-        {{ partial "contact-links.html" .Params.links }}
-        {{ with $d.cv }}<li><a href="{{ . }}" download>{{ i18n "download_cv" }}</a></li>{{ end }}
+        {{ partial "contact-links.html" . }}
       </ul>
       {{ end }}
     </div>

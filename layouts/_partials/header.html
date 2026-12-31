@@ -4,7 +4,7 @@
   <div class="wrap masthead-row">
     <a class="brand" href="{{ $home }}"{{ if .IsHome }} aria-current="page"{{ end }}>{{ site.Params.name }}</a>
     {{ $skills := or $d.certs $d.skills }}
-    {{ if or $skills $d.projects $d.experience $d.education $d.research $d.contact $d.cv }}
+    {{ if or $skills $d.projects $d.experience $d.education $d.research $d.contact }}
     <nav aria-label="{{ i18n "nav_label" }}">
       <ul class="nav">
         {{ with $d.projects }}<li><a href="{{ $home }}#projects">{{ i18n "projects" }}</a></li>{{ end }}
@@ -13,7 +13,6 @@
         {{ if $d.education }}<li><a href="{{ $home }}#education">{{ i18n "education" }}</a></li>{{ end }}
         {{ with $d.research }}<li><a href="{{ "research/" | relLangURL }}"{{ if eq $.Section "research" }} aria-current="{{ if $.IsSection }}page{{ else }}true{{ end }}"{{ end }}>{{ i18n "research" }}</a></li>{{ end }}
         {{ with $d.contact }}<li><a href="{{ $home }}#contact">{{ i18n "contact" }}</a></li>{{ end }}
-        {{ with $d.cv }}<li><a href="{{ . }}" download>{{ i18n "cv_nav" }}</a></li>{{ end }}
       </ul>
     </nav>
     {{ end }}

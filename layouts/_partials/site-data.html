@@ -8,6 +8,6 @@
 {{ $education := slice }}{{ with index (hugo.Data.education | default dict) $lang }}{{ $education = .items | default slice }}{{ end }}
 {{ $summary := site.GetPage "/home/summary" }}
 {{ $contact := site.GetPage "/home/contact" }}
-{{ $cv := "" }}
-{{ with $home.Params.cv }}{{ if fileExists (printf "static/%s" (strings.TrimPrefix "/" .)) }}{{ $cv = relURL (strings.TrimPrefix "/" .) }}{{ else }}{{ warnf "cv file not found under static/: %s" . }}{{ end }}{{ end }}
-{{ return dict "projects" $projects "research" $research "experience" ($exp.items | default slice) "otherHeading" $exp.other_heading "other" ($exp.other | default slice) "certs" $certs "skills" ($skills.groups | default slice) "skillsNote" $skills.note "education" $education "summary" $summary "contact" $contact "cv" $cv }}
+{{ $links := slice }}{{ with $contact }}{{ $links = .Params.links | default slice }}{{ end }}
+{{ with site.Params.cv }}{{ $file := strings.TrimPrefix "/" . }}{{ if fileExists (printf "static/%s" $file) }}{{ if $contact }}{{ $links = $links | append (dict "url" (relURL $file) "text" (i18n "download_cv") "download" true "hreflang" (cond (eq $lang "en") "" "en")) }}{{ end }}{{ else }}{{ warnf "cv file not found under static/: %s" . }}{{ end }}{{ end }}
+{{ return dict "projects" $projects "research" $research "experience" ($exp.items | default slice) "otherHeading" $exp.other_heading "other" ($exp.other | default slice) "certs" $certs "skills" ($skills.groups | default slice) "skillsNote" $skills.note "education" $education "summary" $summary "contact" $contact "links" $links }}
