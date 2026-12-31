@@ -1,65 +1,12 @@
-{{- /* The project cards to show, in weight order. An entry needs a title and at least one piece of text:
-summary (replaces card as the overview line), card, problem, my_role, how_it_works, limits, shows, or
-snapshot with snapshot_label. Text never falls back to another language; title, tags, repo_url and
-screenshot fall back to the English entry. A whitespace-only field counts as blank; how_it_works may be a list or
-one string, and so may shows. screenshot_alt and screenshot_caption are per language (no fallback); without
-alt the image gets the generic one. screenshot_size (narrow) falls back like screenshot. Body text is never used. */ -}}
+{{- /* The projects to show, in weight order, for the home page, the list page and the next-project link.
+What counts as text is in project.html. */ -}}
 {{- $cards := slice -}}
-{{- /* Not .Translations: it is empty for pages that are never rendered. */ -}}
-{{- $english := index (where hugo.Sites "Language.Lang" "en") 0 -}}
 {{- range where site.RegularPages "Section" "projects" -}}
-  {{- $path := .Path -}}
-  {{- $en := $english.GetPage $path -}}
-  {{- $title := partial "inline/clean.html" .Title -}}
-  {{- $tags := slice -}}
-  {{- range .Params.tags }}{{ with partial "inline/clean.html" . }}{{ $tags = $tags | append . }}{{ end }}{{ end -}}
-  {{- $repo := partial "inline/clean.html" .Params.repo_url -}}
-  {{- $file := partial "inline/clean.html" .Params.screenshot -}}
-  {{- $size := partial "inline/clean.html" .Params.screenshot_size -}}
-  {{- with $en -}}
-    {{- $size = $size | default (partial "inline/clean.html" .Params.screenshot_size) -}}
-    {{- $title = $title | default (partial "inline/clean.html" .Title) -}}
-    {{- if not $tags }}{{ range .Params.tags }}{{ with partial "inline/clean.html" . }}{{ $tags = $tags | append . }}{{ end }}{{ end }}{{ end -}}
-    {{- $repo = $repo | default (partial "inline/clean.html" .Params.repo_url) -}}
-    {{- $file = $file | default (partial "inline/clean.html" .Params.screenshot) -}}
-  {{- end -}}
-  {{- $shot := false -}}
-  {{- with $file -}}
-    {{- $img := false -}}
-    {{- if not (in . "/") }}{{ with resources.Get (printf "images/projects/%s" .) }}{{ $img = . }}{{ end }}{{ end -}}
-    {{- if not $img -}}
-      {{- errorf "screenshot %q (project %q) not found: give a file name only and put the file in assets/images/projects/" . $path -}}
-    {{- else if not (in (slice "png" "jpeg" "webp" "gif") $img.MediaType.SubType) -}}
-      {{- errorf "screenshot %q must be a PNG, JPEG, WebP or GIF image" . -}}
-    {{- else -}}
-      {{- $shot = $img -}}
-    {{- end -}}
-  {{- end -}}
-  {{- /* index, not .Params.summary or .Summary: an empty summary must stay empty. */ -}}
-  {{- $overview := partial "inline/clean.html" (index .Params "summary") | default (partial "inline/clean.html" .Params.card) -}}
-  {{- $problem := partial "inline/clean.html" .Params.problem -}}
-  {{- $myRole := partial "inline/clean.html" .Params.my_role -}}
-  {{- $limits := partial "inline/clean.html" .Params.limits -}}
-  {{- $rawShows := .Params.shows -}}
-  {{- if not (reflect.IsSlice $rawShows) }}{{ $rawShows = slice $rawShows }}{{ end -}}
-  {{- $shows := slice -}}
-  {{- range $rawShows }}{{ with partial "inline/clean.html" . }}{{ $shows = $shows | append . }}{{ end }}{{ end -}}
-  {{- $alt := partial "inline/clean.html" .Params.screenshot_alt -}}
-  {{- $caption := partial "inline/clean.html" .Params.screenshot_caption -}}
-  {{- $snapshotLabel := partial "inline/clean.html" .Params.snapshot_label -}}
-  {{- $snapshot := partial "inline/clean.html" .Params.snapshot -}}
-  {{- $raw := .Params.how_it_works -}}
-  {{- if not (reflect.IsSlice $raw) }}{{ $raw = slice $raw }}{{ end -}}
-  {{- $how := slice -}}
-  {{- range $raw }}{{ with partial "inline/clean.html" . }}{{ $how = $how | append . }}{{ end }}{{ end -}}
-  {{- if and $title (or $overview $problem $myRole $how $limits $shows (and $snapshotLabel $snapshot)) -}}
-    {{- $cards = $cards | append (dict "title" $title "overview" $overview "problem" $problem "myRole" $myRole "how" $how "limits" $limits "shows" $shows "snapshotLabel" $snapshotLabel "snapshot" $snapshot "tags" $tags "repo" $repo "shot" $shot "alt" $alt "caption" $caption "size" (cond (eq $size "narrow") $size "")) -}}
+  {{- $card := partial "project.html" . -}}
+  {{- if $card -}}
+    {{- $cards = $cards | append $card -}}
+  {{- else if not .Draft -}}
+    {{- errorf "project %s has no title or text: fill it in, or set draft: true so no empty page is published" .Path -}}
   {{- end -}}
 {{- end -}}
 {{- return $cards -}}
-
-{{- define "_partials/inline/clean.html" -}}
-  {{- $v := "" -}}
-  {{- with . }}{{ $v = trim . " \t\r\n\u00a0" }}{{ end -}}
-  {{- return $v -}}
-{{- end -}}

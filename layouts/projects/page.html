@@ -1,0 +1,36 @@
+{{ define "main" }}
+{{ $p := partial "project.html" . }}
+{{ with $p }}
+<article>
+  <header class="wrap page-head">
+    <p class="crumb"><a href="{{ $.CurrentSection.RelPermalink }}">← {{ i18n "back_projects" }}</a></p>
+    <h1>{{ .title }}</h1>
+    {{ with .overview }}<p class="standfirst">{{ . | markdownify }}</p>{{ end }}
+    {{ with .demo }}<p class="actions"><a class="btn" href="{{ . }}" rel="noopener">{{ i18n "open_app" $p.title }}</a></p>{{ end }}
+  </header>
+  <div class="wrap case">
+    {{ with .problem }}<section class="case-part"><h2>{{ i18n "part_problem" }}</h2><div><p>{{ . | markdownify }}</p></div></section>{{ end }}
+    {{ with .myRole }}<section class="case-part"><h2>{{ i18n "part_role" }}</h2><div><p>{{ . | markdownify }}</p></div></section>{{ end }}
+    {{ with .how }}<section class="case-part"><h2>{{ i18n "part_how" }}</h2><div><ul class="bullets">{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul></div></section>{{ end }}
+    {{ if .shot }}<div class="case-part"><div>{{ partial "screenshot.html" (dict "img" .shot "title" .title "alt" .alt "caption" .caption "size" (cond (eq .size "narrow") "large" "")) }}</div></div>{{ end }}
+    {{ with .limits }}<section class="case-part"><h2>{{ i18n "part_limits" }}</h2><div><p>{{ . | markdownify }}</p></div></section>{{ end }}
+    {{ if or .shows .tags }}<section class="case-part"><h2>{{ i18n "part_shows" }}</h2><div>
+      {{ with .shows }}<ul class="tags">{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>{{ end }}
+      {{ with .tags }}<ul class="tags">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+    </div></section>{{ end }}
+    {{ if and .snapshotLabel .snapshot }}<section class="case-part"><h2>{{ .snapshotLabel }}</h2><div><p>{{ .snapshot | markdownify }}</p></div></section>{{ end }}
+    {{ with $.Content }}<div class="case-part"><div class="prose">{{ . }}</div></div>{{ end }}
+    {{ $title := .title }}
+    <div class="case-part"><div>
+      {{ with .repo }}<p class="ext"><a href="{{ . }}" rel="noopener"><span>{{ i18n "view_github" }} <span aria-hidden="true">→</span></span><span class="vh">: {{ $title }}</span></a></p>{{ end }}
+      {{ $all := (partialCached "site-data.html" $).projects }}
+      <p class="case-nav">
+        <a href="{{ $.CurrentSection.RelPermalink }}">← {{ i18n "back_projects" }}</a>
+        {{ $url := .url }}
+        {{ range $i, $c := $all }}{{ if and (eq $c.url $url) (gt (len $all) 1) }}{{ with index $all (mod (add $i 1) (len $all)) }}<a href="{{ .url }}"><span>{{ i18n "next_project" }}: {{ .title }} <span aria-hidden="true">→</span></span></a>{{ end }}{{ end }}{{ end }}
+      </p>
+    </div></div>
+  </div>
+</article>
+{{ end }}
+{{ end }}

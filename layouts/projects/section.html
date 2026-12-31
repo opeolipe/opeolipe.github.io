@@ -1,0 +1,27 @@
+{{ define "main" }}
+<div class="wrap page-head">
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="prose lead">{{ . }}</div>{{ end }}
+</div>
+{{ with (partialCached "site-data.html" .).projects }}
+<div class="wrap list-body">
+  <ul class="entries">
+    {{ range . }}
+    <li class="unlinked">
+      <div>
+        <h2><a class="title-link" href="{{ .url }}">{{ .title }}</a></h2>
+        {{ with .overview }}<p>{{ . | markdownify }}</p>{{ end }}
+        {{ partial "read-more.html" (dict "url" .url "title" .title) }}
+      </div>
+      {{ if or .shows .tags }}
+      <dl class="facts">
+        {{ with .shows }}<div><dt>{{ i18n "part_shows" }}</dt><dd><ul class="tags">{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul></dd></div>{{ end }}
+        {{ with .tags }}<div><dt>{{ i18n "tools" }}</dt><dd><ul class="tags">{{ range . }}<li>{{ . }}</li>{{ end }}</ul></dd></div>{{ end }}
+      </dl>
+      {{ end }}
+    </li>
+    {{ end }}
+  </ul>
+</div>
+{{ end }}
+{{ end }}

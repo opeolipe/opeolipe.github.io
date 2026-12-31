@@ -1,4 +1,6 @@
 ---
+# Delete the draft line once there is text: until then no card, page or sitemap entry is made.
+draft: true
 title: ""
 card: ""
 problem: ""

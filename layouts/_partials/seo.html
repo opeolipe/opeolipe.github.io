@@ -3,9 +3,15 @@
 {{- if eq .Kind "404" }}{{ $title = i18n "nf_title" }}{{ end -}}
 {{- $full := $name -}}
 {{- if not .IsHome }}{{ $full = printf "%s · %s" $title $name }}{{ end -}}
+{{- if eq .Section "projects" }}{{ $full = printf "%s | %s" $title $name }}{{ end -}}
 {{- with .Params.seo_title }}{{ $full = . }}{{ end -}}
 {{- $desc := .Description | default .Params.intro | default site.Home.Description -}}
 {{- if eq .Kind "404" }}{{ $desc = i18n "nf_text" }}{{ end -}}
+{{- /* A project page takes its title and description from the text it shows. */ -}}
+{{- if and .IsPage (eq .Section "projects") }}{{ with partial "project.html" . }}
+  {{- $full = printf "%s | %s" .title $name -}}
+  {{- with .overview }}{{ $desc = . | markdownify | plainify | htmlUnescape }}{{ end -}}
+{{- end }}{{ end -}}
 <title>{{ $full }}</title>
 {{ with $desc }}<meta name="description" content="{{ . }}">{{ end }}
 {{ if eq .Kind "404" -}}

@@ -1,7 +1,5 @@
 ---
-title: Proyek Pilihan
-build: {render: never, list: never}
-# Project entries are cards on the home page only: never pages of their own. The full write-up lives on GitHub.
-cascade:
-  build: {render: never, list: always}
+title: "Proyek"
+# Meta description of the list page, 155 characters at most.
+description: "Proyek saya di bidang fraud, risk, dan security: apa fungsinya dan apa peran saya."
 ---

@@ -1,0 +1,3 @@
+{{- /* url and title of the project; demo (the live app) is passed by the home card only. */ -}}
+<p class="ext"><a class="read" href="{{ .url }}"><span>{{ i18n "read_more" }} <span aria-hidden="true">→</span></span><span class="vh">: {{ .title }}</span></a>
+  {{- with .demo }} <a href="{{ . }}" rel="noopener">{{ i18n "open_app" $.title }}</a>{{ end }}</p>

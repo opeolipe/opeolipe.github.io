@@ -45,28 +45,25 @@
       <ul class="projects">
         {{ range . }}
         <li class="project">
-          <h3>{{ .title }}</h3>
+          <h3><a class="title-link" href="{{ .url }}">{{ .title }}</a></h3>
           <div class="project-body{{ if and .shot .size }} beside{{ end }}">
             <div>
               {{ with .overview }}<p>{{ . | markdownify }}</p>{{ end }}
-              {{ if or .problem .myRole .how .limits .shows (and .snapshotLabel .snapshot) }}
+              {{ if or .myRole .shows }}
               <dl class="parts">
-                {{ with .problem }}<div><dt>{{ i18n "part_problem" }}</dt><dd>{{ . | markdownify }}</dd></div>{{ end }}
                 {{ with .myRole }}<div><dt>{{ i18n "part_role" }}</dt><dd>{{ . | markdownify }}</dd></div>{{ end }}
-                {{ with .how }}<div><dt>{{ i18n "part_how" }}</dt><dd><ul class="bullets">{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul></dd></div>{{ end }}
-                {{ with .limits }}<div><dt>{{ i18n "part_limits" }}</dt><dd>{{ . | markdownify }}</dd></div>{{ end }}
                 {{ with .shows }}<div><dt>{{ i18n "part_shows" }}</dt><dd><ul class="tags">{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul></dd></div>{{ end }}
-                {{ if and .snapshotLabel .snapshot }}<div><dt>{{ .snapshotLabel }}</dt><dd>{{ .snapshot | markdownify }}</dd></div>{{ end }}
               </dl>
               {{ end }}
               {{ with .tags }}<ul class="tags">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
-              {{ $title := .title }}{{ with .repo }}<p class="ext"><a href="{{ . }}" rel="noopener">{{ i18n "view_github" }} <span aria-hidden="true">→</span><span class="vh">: {{ $title }}</span></a></p>{{ end }}
+              {{ partial "read-more.html" (dict "url" .url "title" .title "demo" .demo) }}
             </div>
             {{ if .shot }}{{ partial "screenshot.html" (dict "img" .shot "title" .title "alt" .alt "caption" .caption "size" .size) }}{{ end }}
           </div>
         </li>
         {{ end }}
       </ul>
+      <p class="more"><a href="{{ "projects/" | relLangURL }}">{{ i18n "all_projects" }}</a></p>
     </div>
   </div>
 </section>
